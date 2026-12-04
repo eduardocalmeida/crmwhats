@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <style>
 /* VOICE work: a field guide handed to colleagues, plain, exact and friendly
-   IDEA a container shipping route: five ports between the desk and the delivery
-   PICTURE sea lane with five port stations; a yellow container sails to the chosen step
+   IDEA a container shipping route: six ports between the desk and the delivery
+   PICTURE sea lane with six port stations; a yellow container sails to the chosen step
    COLOUR container yellow and black on white, signal-blue sea; night port keeps the yellow under dark water
    TYPE Big Shoulders Stencil Display (container lettering) + Inter
    LAYOUT yellow title band, full-width sea band with the route, then steps as text beside the prompt; one column on phones */
@@ -118,6 +118,7 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
 .chk label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
 .chk input:checked+span{color:var(--mut);text-decoration:line-through}
+.chk label span,.tree li span{overflow-wrap:anywhere}
 .chk .row{display:flex;justify-content:flex-end;margin-top:14px}
 .faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:22px 44px}
 .faq p{color:var(--mut);margin:0}
@@ -126,7 +127,7 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
 .end a{color:var(--yk)}
 @media(min-width:861px){.stick{position:sticky;top:64px}}
 @media(max-width:860px){.duo,.duo.even{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.fig{height:336px}.inout{grid-template-columns:minmax(0,1fr)}.facts dd{font-size:26px}pre{min-height:22em}.go{width:100%;justify-content:center}}
+@media(max-width:560px){.inout{grid-template-columns:minmax(0,1fr)}.facts dd{font-size:26px}pre{min-height:22em}.go{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#tok{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -135,22 +136,22 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
   <div class="wrap hero">
     <div>
       <h1>Kit Dossiê HTI</h1>
-      <p class="lede">Peça ao seu Claude tudo o que ele já sabe sobre o seu trabalho, revise e envie numa pasta zipada. É com esse material que os agentes da HTI vão aprender as rotinas com quem já faz.</p>
+      <p class="lede">Peça ao seu Claude tudo o que ele já sabe sobre o seu trabalho, inclusive as skills que você criou, revise e envie numa pasta zipada. É com esse material que os agentes da HTI vão aprender as rotinas com quem já faz.</p>
     </div>
     <dl class="facts">
       <div><dt>Tempo total</dt><dd>1 a 2 h</dd></div>
-      <div><dt>Etapas</dt><dd>5</dd></div>
+      <div><dt>Etapas</dt><dd>6</dd></div>
       <div><dt>Você envia</dt><dd>1 zip</dd></div>
     </dl>
     <p class="when">O prazo e o local de envio estão na mensagem do seu gestor.</p>
   </div>
 </header>
 
-<section class="band sea" aria-label="Rota do dossiê em cinco etapas">
+<section class="band sea" aria-label="Rota do dossiê em seis etapas">
   <div class="wrap">
-    <div class="fig"><svg id="route" role="group" aria-label="Rota: 1 pasta, 2 Prompt A, 3 Prompt B, 4 Prompt C, 5 envio. Clique numa etapa para ver o resumo."></svg></div>
+    <div class="fig"><svg id="route" role="group" aria-label="Rota: 1 pasta, 2 Prompt A, 3 Prompt B, 4 Prompt C, 5 Prompt D, 6 envio. Clique numa etapa para ver o resumo."></svg></div>
     <div class="cap">
-      <p id="capt" aria-live="polite"><b>1. Pasta.</b> Crie a pasta do dossiê com quatro subpastas. Leva 2 minutos.</p>
+      <p id="capt" aria-live="polite"><b>1. Pasta.</b> Crie a pasta do dossiê com cinco subpastas. Leva 2 minutos.</p>
       <a class="go" id="capgo" href="#pasta">Ver a etapa</a>
     </div>
   </div>
@@ -162,7 +163,8 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
   <a href="#prompt-a">2. Prompt A</a>
   <a href="#prompt-b">3. Prompt B</a>
   <a href="#prompt-c">4. Prompt C</a>
-  <a href="#enviar">5. Zipar e enviar</a>
+  <a href="#prompt-d">5. Prompt D</a>
+  <a href="#enviar">6. Zipar e enviar</a>
   <a href="#duvidas">Dúvidas</a>
 </nav>
 
@@ -183,9 +185,9 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
         <p class="lead">O que vai no dossiê. Você revisa tudo antes de enviar.</p>
         <div class="inout panel">
           <div><h3>Entra</h3><ul>
-            <li>Rotinas e passo a passo</li><li>Sistemas e portais que você usa</li><li>Modelos de e-mail e mensagens</li><li>Planilhas-modelo, vazias ou com poucas linhas</li><li>Prompts que funcionam</li><li>Códigos, macros e automações</li><li>Regras, problemas, exceções e ideias</li></ul></div>
+            <li>Rotinas e passo a passo</li><li>Sistemas e portais que você usa</li><li>Modelos de e-mail e mensagens</li><li>Planilhas-modelo, vazias ou com poucas linhas</li><li>Prompts que funcionam</li><li>Códigos, macros e automações</li><li>Skills, comandos e instruções que você deu ao Claude</li><li>Regras, problemas, exceções e ideias</li></ul></div>
           <div class="no"><h3>Não entra</h3><ul>
-            <li>Senhas, PINs, tokens e chaves</li><li>Certificados digitais (.pfx, .p12)</li><li>CPF, telefone e e-mail de pessoas</li><li>Bases inteiras de clientes</li><li>Conversas pessoais</li><li>Arquivos .env e pastas venv</li></ul></div>
+            <li>Senhas, PINs, tokens e chaves</li><li>Certificados digitais (.pfx, .p12)</li><li>CPF, telefone e e-mail de pessoas</li><li>Bases inteiras de clientes</li><li>Conversas pessoais</li><li>Arquivos .env e pastas venv</li><li>Originais das skills, sem a limpeza</li></ul></div>
         </div>
       </div>
     </div>
@@ -198,7 +200,7 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
       <h2><span class="num">1</span>Preparar a pasta</h2>
       <p>Crie na Área de Trabalho uma pasta com este padrão de nome, sem acentos e sem espaços:</p>
       <p class="panel mono">DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD</p>
-      <p>Dentro dela vão quatro pastas, uma para cada tipo de material.</p>
+      <p>Dentro dela vão cinco pastas, uma para cada tipo de material.</p>
       <div class="note"><h3>Atalhos que vêm no kit</h3><p class="small">Copie a <code>PASTA_MODELO</code> e renomeie. Ou rode a ferramenta opcional <code>FERRAMENTA_OPCIONAL\EMPACOTAR_DOSSIE.bat</code>: ela cria a pasta, copia os seus códigos sem senhas nem pastas pesadas, procura arquivos sensíveis e gera o zip.</p></div>
     </div>
     <div class="tree panel" aria-label="Estrutura da pasta">
@@ -208,6 +210,7 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
         <li><b>2_CODIGOS</b><span>seus códigos e o inventário do Prompt C</span></li>
         <li><b>3_ANEXOS</b><span>modelos e exemplos, sem dados sensíveis</span></li>
         <li><b>4_PROJETOS_CLAUDE</b><span>um arquivo por projeto, do Prompt B</span></li>
+        <li><b>5_SKILLS</b><span>suas skills e personalizações, do Prompt D</span></li>
       </ul>
       <p class="small">Nome de exemplo: use o seu setor, o seu nome e a data de hoje.</p>
     </div>
@@ -281,10 +284,34 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
   </div>
 </section>
 
+<section class="band sec" id="prompt-d">
+  <div class="wrap duo fill">
+    <div>
+      <h2><span class="num">5</span>Prompt D: skills e personalizações</h2>
+      <p class="lead">Todos fazem, em uns 15 minutos. Junta as skills que você criou ou enviou ao Claude e as configurações que ensinam ele a trabalhar do seu jeito.</p>
+      <ol class="steps">
+        <li>Abra <b>Customize › Skills</b> (endereço <code>claude.ai/customize/skills</code>). Em cada skill que <b>você</b> criou ou enviou, clique nela, depois no botão <b>…</b> ao lado da chave › <b>Download</b>. As da Anthropic, as da HTI e as que colegas compartilharam ficam de fora.</li>
+        <li>Abra uma <b>conversa nova</b>, fora de projetos, anexe os arquivos baixados, cole o prompt e preencha nome e setor.</li>
+        <li>O Claude lê cada skill, tira senhas e dados pessoais, faz algumas perguntas e entrega o <code>DOSSIE_SKILLS.zip</code>. Salve em <code>5_SKILLS</code>.</li>
+        <li>Usa o Claude Code? Rode o prompt também nele: ele junta as skills, os comandos, os agentes e as memórias do seu computador e grava direto em <code>5_SKILLS</code>.</li>
+      </ol>
+      <h3>O que o Claude entrega</h3>
+      <ul class="files">
+        <li><code>INVENTARIO_DE_SKILLS.md</code> uma ficha por skill</li><li><code>PERSONALIZACOES.md</code> instruções, memória, estilos e conectores</li><li><code>skills/</code> cópia limpa de cada skill</li><li><code>claude_code/</code> comandos, agentes e CLAUDE.md</li>
+      </ul>
+      <div class="note"><h3>Não tem skills?</h3><p class="small">Rode assim mesmo: o Claude registra as suas instruções e configurações e termina rápido. E não envie os arquivos originais que você baixou: vai só o que o Claude entregou, já limpo.</p></div>
+    </div>
+    <div class="pbox">
+      <div class="ph"><div class="fn">PROMPT_D_SKILLS_E_PERSONALIZACOES.md<span>{{LINHAS_D}} linhas</span></div><button class="btn" type="button" data-alvo="pd">Copiar prompt</button><p class="st" aria-live="polite"></p></div>
+      <pre id="pd" tabindex="0">{{PROMPT_D}}</pre>
+    </div>
+  </div>
+</section>
+
 <section class="band sec" id="enviar">
   <div class="wrap duo even">
     <div class="stick">
-      <h2><span class="num">5</span>Zipar e enviar</h2>
+      <h2><span class="num">6</span>Zipar e enviar</h2>
       <ol class="steps">
         <li>Coloque em <code>3_ANEXOS</code> modelos e exemplos que ajudam a entender o seu trabalho: planilhas-modelo, modelos de e-mail, checklists. Sem dados pessoais.</li>
         <li>Zipe a pasta: botão direito › <b>Compactar para › Arquivo ZIP</b> no Windows 11 (em algumas versões, "Compactar para arquivo ZIP"), ou <b>Enviar para › Pasta compactada</b> no Windows 10.</li>
@@ -299,12 +326,13 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
           <li><b>2_CODIGOS</b><span>INVENTARIO_DE_CODIGOS.md e conferencia_invoice com main.py, rodar.bat e requirements.txt</span></li>
           <li><b>3_ANEXOS</b><span>modelo_follow_up_embarques.xlsx sem dados e modelo_email_status.txt</span></li>
           <li><b>4_PROJETOS_CLAUDE</b><span>PROJETO_CLASSIFICACAO-NCM.md</span></li>
+          <li><b>5_SKILLS</b><span>DOSSIE_SKILLS.zip com o inventário, as personalizações e a skill cotacao-frete</span></li>
         </ul>
         <p class="small">Exemplo. Pastas vazias podem ficar vazias: nem todo mundo tem códigos ou projetos.</p>
       </div>
     </div>
     <div class="chk panel">
-      <h3>Antes de zipar <span id="cnt">0 de 12</span></h3>
+      <h3>Antes de zipar <span id="cnt">0 de 14</span></h3>
       <div id="lista"></div>
       <div class="row"><button class="btn sec2" type="button" id="limpar">Desmarcar tudo</button></div>
     </div>
@@ -319,6 +347,8 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
       <div><h3>O Claude disse que não consegue criar arquivos.</h3><p>Ligue "Create and edit files" em Settings › Capabilities e comece uma conversa nova. Ou siga com o documento único, salvo no Bloco de Notas.</p></div>
       <div><h3>A resposta parou no meio.</h3><p>Escreva "continue". Se ele recomeçar do zero, peça "continue a partir do arquivo 05".</p></div>
       <div><h3>O Claude escreveu algo errado.</h3><p>Corrija na conversa e peça para gerar o arquivo de novo. Confira primeiro os itens marcados com [SUPOSIÇÃO]: são os que ele não tem certeza.</p></div>
+      <div><h3>Não sei se tenho skills.</h3><p>Abra Customize › Skills (<code>claude.ai/customize/skills</code>): as que você criou ou enviou aparecem lá. As da Anthropic e as da HTI não precisam ser baixadas. Rode o Prompt D assim mesmo: ele confere com você.</p></div>
+      <div><h3>Prefiro não copiar prompts.</h3><p>Se a HTI instalou a skill <code>dossie-hti</code>, ela aparece em Customize › Skills. Numa conversa nova, escreva "Use a skill dossie-hti e faça o Prompt A" (ou B, C, D). No plano individual, você mesmo instala: Customize › Skills › + › Create skill › Upload a skill, com o arquivo <code>PROMPTS\dossie-hti.zip</code> do kit.</p></div>
       <div><h3>Tenho muitos projetos no Claude.</h3><p>Rode o Prompt B só nos projetos de trabalho usados nos últimos 12 meses.</p></div>
       <div><h3>Posso mandar planilhas com dados de clientes?</h3><p>Prefira o modelo vazio ou com poucas linhas de exemplo, sem dados pessoais. Na dúvida, deixe de fora e cite o arquivo nas pendências.</p></div>
       <div><h3>Meu código tem senha escrita dentro.</h3><p>Não envie a senha. Troque por &lt;&lt;REMOVIDO&gt;&gt; na cópia e avise o seu gestor, para que ela seja trocada.</p></div>
@@ -333,30 +363,33 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
 
 <footer class="band end">
   <div class="wrap">
-    <p>Kit Dossiê HTI, versão {{VERSAO}} ({{DATA}}). Este guia também está no kit, no arquivo <code>1_ABRA_O_GUIA.html</code>, ao lado dos prompts em .md, da pasta modelo e da ferramenta opcional.</p>
+    <p>Kit Dossiê HTI, versão {{VERSAO}} ({{DATA}}). Este guia também está no kit, no arquivo <code>1_ABRA_O_GUIA.html</code>, ao lado dos prompts em .md, da skill dossie-hti, da pasta modelo e da ferramenta opcional.</p>
   </div>
 </footer>
 
 <script>
 {
 const ST=[
-  {id:'pasta',t:'Pasta',s:'preparar',c:'Crie a pasta do dossiê com quatro subpastas. Leva 2 minutos.'},
+  {id:'pasta',t:'Pasta',s:'preparar',c:'Crie a pasta do dossiê com cinco subpastas. Leva 2 minutos.'},
   {id:'prompt-a',t:'Prompt A',s:'dossiê mestre',c:'Numa conversa nova, fora de projetos, o Claude varre as suas conversas, faz perguntas e entrega 12 arquivos .md.'},
   {id:'prompt-b',t:'Prompt B',s:'projetos',c:'Dentro de cada Projeto do Claude que você usa: um arquivo por projeto, com instruções e arquivos de conhecimento.'},
   {id:'prompt-c',t:'Prompt C',s:'códigos',c:'Para quem fez códigos: o Claude inventaria scripts, macros e automações, sem senhas.'},
+  {id:'prompt-d',t:'Prompt D',s:'skills',c:'Todos: baixe as skills que você criou, anexe numa conversa nova e o Claude entrega o DOSSIE_SKILLS.zip, sem senhas, com as suas personalizações.'},
   {id:'enviar',t:'Envio',s:'zipar e enviar',c:'Revise com o checklist, zipe a pasta (menos de 20 MB) e envie para o local indicado pelo seu gestor.'}
 ];
-const MAPA={antes:0,pasta:0,'prompt-a':1,'prompt-b':2,'prompt-c':3,enviar:4,duvidas:4};
+const MAPA={antes:0,pasta:0,'prompt-a':1,'prompt-b':2,'prompt-c':3,'prompt-d':4,enviar:5,duvidas:5};
 const ITENS=[
   ['Conteúdo','Rodei o Prompt A numa conversa nova, fora de projetos, e revisei os arquivos.'],
   ['Conteúdo','Respondi às perguntas do Claude, ou o que ficou sem resposta está nas pendências.'],
   ['Conteúdo','Rodei o Prompt B em cada projeto de trabalho (ou não uso Projetos).'],
   ['Conteúdo','Rodei o Prompt C e copiei os códigos para 2_CODIGOS (ou não tenho códigos).'],
+  ['Conteúdo','Rodei o Prompt D e salvei em 5_SKILLS o DOSSIE_SKILLS.zip, com todas as skills que criei ou enviei.'],
   ['Conteúdo','Coloquei em 3_ANEXOS modelos e exemplos que ajudam a entender o meu trabalho.'],
   ['Segurança e privacidade','Nenhuma senha, token, chave, PIN ou certificado digital em nenhum arquivo.'],
   ['Segurança e privacidade','Nenhum arquivo .env e nenhuma pasta venv, .venv, __pycache__, .git ou node_modules.'],
   ['Segurança e privacidade','Nenhum CPF, telefone ou e-mail de pessoas; nenhuma base inteira de clientes.'],
   ['Segurança e privacidade','Nenhuma conversa pessoal.'],
+  ['Segurança e privacidade','Em 5_SKILLS vai só a cópia limpa entregue pelo Claude, não os arquivos originais baixados.'],
   ['Pasta e envio','A pasta se chama DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD, sem acentos e sem espaços.'],
   ['Pasta e envio','Zipei a pasta e o zip tem menos de 20 MB (ou dividi em partes).'],
   ['Pasta e envio','Enviei para o local indicado pelo meu gestor e avisei que enviei.']
@@ -366,13 +399,16 @@ const svg=document.getElementById('route');
 const capt=document.getElementById('capt');
 const capgo=document.getElementById('capgo');
 const navLinks=[...document.querySelectorAll('.toc a')];
+const fig=svg.parentElement;
 let cur=0,pts=[],vert=false;
 
 const tokPos=i=>vert?{x:svg.clientWidth-44,y:pts[i].y}:{x:pts[i].x,y:pts[i].y-60};
 const draw=()=>{
-  const W=svg.clientWidth,H=svg.clientHeight;
-  if(!W||!H)return;
-  vert=W<560;
+  const W=svg.clientWidth;
+  if(!W)return;
+  vert=W<640;
+  const H=vert?400:262;
+  if(fig.style.height!==H+'px')fig.style.height=H+'px';
   const n=ST.length;
   if(vert){
     const top=34,bot=34;
@@ -476,7 +512,7 @@ document.querySelectorAll('.btn[data-alvo]').forEach(b=>b.addEventListener('clic
   }
 }));
 
-const KEY='hti-dossie-checklist-v1';
+const KEY='hti-dossie-checklist-v2';
 let marc={};
 try{marc=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(err){marc={}}
 const lista=document.getElementById('lista');

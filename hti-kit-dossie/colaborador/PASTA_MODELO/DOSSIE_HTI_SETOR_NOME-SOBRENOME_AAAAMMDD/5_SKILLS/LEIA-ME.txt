@@ -1,0 +1,10 @@
+﻿5_SKILLS — suas skills e personalizações do Claude (Prompt D)
+
+Coloque aqui o DOSSIE_SKILLS.zip que o Claude gerou com o Prompt D, do jeito que veio,
+ou os arquivos dele: INVENTARIO_DE_SKILLS.md, PERSONALIZACOES.md e as pastas skills e claude_code.
+
+Não coloque os arquivos originais que você baixou em Customize › Skills: eles podem ter
+senhas ou dados de clientes. Vai só a cópia limpa que o Claude entregou.
+
+Não tem skills? Coloque assim mesmo o que o Prompt D gerou: as suas personalizações ajudam.
+Pode apagar este arquivo.

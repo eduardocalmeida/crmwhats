@@ -3,7 +3,7 @@
 1. Copie esta pasta para a sua Área de Trabalho e renomeie:
    DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD
    Exemplo: DOSSIE_HTI_IMPORTACAO_MARIA-SOUZA_20261210 (sem acentos e sem espaços)
-2. Preencha as quatro pastas. Cada uma tem um LEIA-ME.
+2. Preencha as cinco pastas. Cada uma tem um LEIA-ME.
 3. Confira o 3_CHECKLIST_DE_ENVIO.md do kit.
 4. Zipe: botão direito na pasta › Compactar para › Arquivo ZIP (Windows 11)
    ou Enviar para › Pasta compactada (Windows 10).

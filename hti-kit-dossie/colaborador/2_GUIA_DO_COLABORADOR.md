@@ -2,7 +2,7 @@
 
 A HTI está passando para agentes de IA o trabalho feito no computador: e-mails, planilhas, sistemas e documentos. Você já usa o Claude no seu trabalho e, nesse tempo, ensinou a ele muita coisa sobre como as coisas funcionam aqui. Este kit faz o seu Claude organizar tudo isso num dossiê, para que os agentes aprendam com quem já faz.
 
-**O que você vai fazer:** rodar até três prompts, revisar o que o Claude gerar, juntar os seus códigos e enviar tudo numa pasta zipada.
+**O que você vai fazer:** rodar até quatro prompts, revisar o que o Claude gerar, juntar os seus códigos e as suas skills e enviar tudo numa pasta zipada.
 **Tempo:** de 1 a 2 horas no total, a maior parte revisando.
 **Prazo e local de envio:** estão na mensagem do seu gestor.
 
@@ -20,6 +20,7 @@ O mesmo conteúdo, com botões de copiar, está no `1_ABRA_O_GUIA.html`.
 | Planilhas-modelo (vazias ou com poucas linhas de exemplo) | Bases inteiras de clientes |
 | Prompts que funcionam | Conversas pessoais |
 | Códigos, macros e automações | Arquivos `.env` e pastas `venv` |
+| Skills, comandos e instruções que você deu ao Claude | Arquivos originais das skills, sem a limpeza |
 | Regras de negócio, problemas, exceções e ideias | |
 
 Você revisa tudo antes de enviar.
@@ -46,14 +47,15 @@ DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD
 Exemplo: DOSSIE_HTI_IMPORTACAO_MARIA-SOUZA_20261210
 ```
 
-Dentro dela, quatro pastas:
+Dentro dela, cinco pastas:
 
 ```
 DOSSIE_HTI_IMPORTACAO_MARIA-SOUZA_20261210
 ├── 1_DOSSIE_MD          arquivos .md do Prompt A
 ├── 2_CODIGOS            seus códigos e o inventário do Prompt C
 ├── 3_ANEXOS             modelos e exemplos, sem dados sensíveis
-└── 4_PROJETOS_CLAUDE    um arquivo por projeto (Prompt B)
+├── 4_PROJETOS_CLAUDE    um arquivo por projeto (Prompt B)
+└── 5_SKILLS             skills e personalizações (Prompt D)
 ```
 
 Atalhos: copie a pasta que vem pronta no kit (`PASTA_MODELO`) e renomeie; ou use a ferramenta opcional `FERRAMENTA_OPCIONAL\EMPACOTAR_DOSSIE.bat`, que cria a pasta, copia os códigos sem senhas nem pastas pesadas, procura arquivos sensíveis e gera o zip.
@@ -107,7 +109,20 @@ Para quem fez scripts em Python, arquivos `.bat`, PowerShell, macros ou outras a
 
 ---
 
-## Etapa 5 — Revisar, zipar e enviar
+## Etapa 5 — Prompt D: skills e personalizações (todos fazem)
+
+Skills são instruções e arquivos que ensinam o Claude a fazer uma tarefa do seu jeito. Se você criou alguma, ela é uma das partes mais valiosas do dossiê: dá para aproveitar quase pronta nos agentes.
+
+1. No Claude, abra **Customize › Skills** (ou o endereço `claude.ai/customize/skills`). Em cada skill que **você criou ou enviou**, clique nela, depois no botão **…** ao lado da chave, e escolha **Download**. As skills da Anthropic, as da HTI e as que colegas compartilharam com você não precisam ser baixadas.
+2. Abra uma **conversa nova, fora de qualquer projeto**, anexe os arquivos baixados e envie o `PROMPTS\PROMPT_D_SKILLS_E_PERSONALIZACOES.md`, com nome e setor preenchidos.
+3. O Claude lê cada skill, tira senhas e dados pessoais, faz algumas perguntas e entrega o `DOSSIE_SKILLS.zip`, com o inventário, as suas personalizações (instruções, memória, estilos e conectores) e uma cópia limpa de cada skill. Salve em `5_SKILLS`.
+4. **Quem usa o Claude Code:** rode o Prompt D também nele. O Claude procura as skills, os comandos, os agentes, os arquivos CLAUDE.md e as memórias guardados no seu computador e grava direto em `5_SKILLS`. Autorize quando ele pedir para ler a pasta `.claude` do seu usuário.
+
+Não tem skills? Rode assim mesmo: o Claude registra as suas instruções e configurações e termina rápido. **Não envie os arquivos originais que você baixou**: eles podem ter senhas ou dados de clientes. Vai só o que o Claude entregou, já limpo.
+
+---
+
+## Etapa 6 — Revisar, zipar e enviar
 
 1. Confira o `3_CHECKLIST_DE_ENVIO.md`.
 2. Coloque em `3_ANEXOS` os modelos e exemplos que ajudam a entender o seu trabalho (planilhas-modelo, modelos de e-mail, checklists), sem dados pessoais.
@@ -130,6 +145,12 @@ Escreva "continue". Se ele recomeçar do zero, peça "continue a partir do arqui
 
 **O Claude escreveu algo errado.**
 Corrija na conversa e peça para gerar o arquivo de novo. Os itens marcados com [SUPOSIÇÃO] são justamente aqueles de que ele não tem certeza: confira esses primeiro.
+
+**Não sei se tenho skills.**
+Abra Customize › Skills (`claude.ai/customize/skills`): as que você criou ou enviou aparecem lá. As da Anthropic e as da HTI não precisam ser baixadas. Rode o Prompt D assim mesmo: ele confere com você.
+
+**Prefiro não copiar prompts.**
+Se a HTI instalou a skill `dossie-hti`, ela aparece em Customize › Skills. Numa conversa nova, escreva "Use a skill dossie-hti e faça o Prompt A" (ou B, C, D). No plano individual, você mesmo instala: Customize › Skills › + › Create skill › Upload a skill, com o arquivo `PROMPTS\dossie-hti.zip` do kit.
 
 **Tenho muitos projetos no Claude.**
 Rode o Prompt B só nos projetos de trabalho usados nos últimos 12 meses.

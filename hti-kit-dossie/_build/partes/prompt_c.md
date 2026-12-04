@@ -17,14 +17,14 @@ Inventariar e documentar todos os códigos e automações desta pasta (ou dos an
 ## Como trabalhar
 
 1. **Diagnóstico:** diga se você tem acesso a pastas (Claude Code ou Cowork) ou se está no chat com anexos. Mostre a árvore de pastas até 3 níveis, ignorando venv, .venv, env, __pycache__, .git, node_modules, dist e build. Não pare aqui.
-2. **Inventário:** tabela com todos os arquivos de código e de configuração: arquivo | linguagem | linhas | o que parece fazer.
+2. **Inventário:** tabela com todos os arquivos de código e de configuração: arquivo | linguagem | linhas | o que parece fazer. A pasta .claude (skills, comandos e agentes do Claude Code) só é citada: quem cuida dela é o Prompt D.
 3. **Leitura:** leia cada arquivo e entenda o fluxo: ponto de entrada (main, .bat que chama o .py, macro), o que lê, o que grava, sites e sistemas que acessa, agendamentos.
 4. **Segredos:** procure senhas, tokens, chaves, usuários e caminhos de certificados (.pfx, .p12, .pem, .key, .env). Registre só onde estão (arquivo e linha) e de que tipo são, nunca o valor.
 5. **Dependências:** bibliotecas e versões (use o requirements.txt; se não existir, deduza dos imports), programas externos (Excel, Outlook, Chrome e ChromeDriver), drivers, pastas de rede e sites.
 6. **Histórico (só no Claude Code, opcional):** se existirem sessões anteriores deste projeto na pasta .claude\projects do meu usuário, leia as mais recentes só para extrair decisões, problemas resolvidos e pedidos que não aparecem no código. Não copie esses arquivos. O Claude Code apaga sessões com mais de 30 dias, por padrão.
 7. **Perguntas:** faça até 8 perguntas sobre o que o código não explica (para que serve, com que frequência roda, quem usa, se ainda está em uso, problemas conhecidos). Espere a minha resposta. Se eu disser "pode gerar", gere com o que tiver.
 8. **Gere os arquivos** descritos abaixo.
-9. **Cópia limpa** (só com acesso a pastas e com a minha autorização): crie a pasta _DOSSIE_HTI\codigo_limpo dentro desta pasta e copie para ela os códigos e as configurações, sem: venv, .venv, env, __pycache__, .git, node_modules, a própria pasta _DOSSIE_HTI, arquivos .env, certificados (.pfx, .p12, .pem, .key), planilhas e bases com dados reais, logs e arquivos maiores que 20 MB. Nas cópias, troque todo segredo escrito no código por <<REMOVIDO>> (exemplo: SENHA = "<<REMOVIDO>>"). Nunca altere os originais. No chat, em vez disso, me diga quais arquivos eu devo copiar à mão.
+9. **Cópia limpa** (só com acesso a pastas e com a minha autorização): crie a pasta _DOSSIE_HTI\codigo_limpo dentro desta pasta e copie para ela os códigos e as configurações, sem: venv, .venv, env, __pycache__, .git, node_modules, .claude, a própria pasta _DOSSIE_HTI, arquivos .env, certificados (.pfx, .p12, .pem, .key), planilhas e bases com dados reais, logs e arquivos maiores que 20 MB. Nas cópias, troque todo segredo escrito no código por <<REMOVIDO>> (exemplo: SENHA = "<<REMOVIDO>>"). Nunca altere os originais. No chat, em vez disso, me diga quais arquivos eu devo copiar à mão.
 
 ## Arquivos a gerar
 

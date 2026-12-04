@@ -3,7 +3,7 @@ rem ======================================================================
 rem  Kit Dossie HTI - ferramenta OPCIONAL para montar e zipar o dossie.
 rem  O que faz:
 rem    1. cria a pasta DOSSIE_HTI_SETOR_NOME_AAAAMMDD na Area de Trabalho,
-rem       com as 4 subpastas;
+rem       com as 5 subpastas;
 rem    2. se voce quiser, copia pastas de codigos para 2_CODIGOS, sem
 rem       senhas, certificados, planilhas, venv, .git e arquivos grandes;
 rem    3. procura arquivos e trechos que podem ser senhas ou chaves;
@@ -68,11 +68,12 @@ set "PASTA=DOSSIE_HTI_%SETOR%_%NOME%_%HOJE%"
 set "DESTINO=%DESKTOP%\%PASTA%"
 if not exist "%DESTINO%\" mkdir "%DESTINO%"
 if not exist "%DESTINO%\" goto erro_pasta
-for %%S in (1_DOSSIE_MD 2_CODIGOS 3_ANEXOS 4_PROJETOS_CLAUDE) do if not exist "%DESTINO%\%%S\" mkdir "%DESTINO%\%%S"
+for %%S in (1_DOSSIE_MD 2_CODIGOS 3_ANEXOS 4_PROJETOS_CLAUDE 5_SKILLS) do if not exist "%DESTINO%\%%S\" mkdir "%DESTINO%\%%S"
 if not exist "%DESTINO%\1_DOSSIE_MD\LEIA-ME.txt" call :leia_dossie "%DESTINO%\1_DOSSIE_MD\LEIA-ME.txt"
 if not exist "%DESTINO%\2_CODIGOS\LEIA-ME.txt" call :leia_codigos "%DESTINO%\2_CODIGOS\LEIA-ME.txt"
 if not exist "%DESTINO%\3_ANEXOS\LEIA-ME.txt" call :leia_anexos "%DESTINO%\3_ANEXOS\LEIA-ME.txt"
 if not exist "%DESTINO%\4_PROJETOS_CLAUDE\LEIA-ME.txt" call :leia_projetos "%DESTINO%\4_PROJETOS_CLAUDE\LEIA-ME.txt"
+if not exist "%DESTINO%\5_SKILLS\LEIA-ME.txt" call :leia_skills "%DESTINO%\5_SKILLS\LEIA-ME.txt"
 
 echo Pasta do dossie pronta:
 echo   "%DESTINO%"
@@ -104,7 +105,7 @@ if exist "%ORIGEM%\_DOSSIE_HTI\" call :perguntar_limpa
 echo.
 echo Copiando... planilhas, PDFs, e-mails, bancos de dados, certificados, .env, venv,
 echo .git e arquivos acima de 20 MB ficam de fora.
-robocopy "%FONTE%" "%DESTINO%\2_CODIGOS\%NOMEORIGEM%" /E /R:0 /W:0 /NFL /NDL /NJH /NP /MAX:20000000 /XD venv .venv env __pycache__ .git node_modules dist build .idea .pytest_cache "%DESTINO%" /XF .env *.env *.pfx *.p12 *.pem *.key *.kdbx *.log *.pyc credentials*.json token*.json *.xlsx *.xls *.xlsm *.xlsb *.pdf *.msg *.eml *.zip *.7z *.rar *.db *.sqlite *.sqlite3 *.mdb *.accdb
+robocopy "%FONTE%" "%DESTINO%\2_CODIGOS\%NOMEORIGEM%" /E /R:0 /W:0 /NFL /NDL /NJH /NP /MAX:20000000 /XD venv .venv env __pycache__ .git .claude node_modules dist build .idea .pytest_cache "%DESTINO%" /XF .env *.env *.pfx *.p12 *.pem *.key *.kdbx *.log *.pyc credentials*.json token*.json *.xlsx *.xls *.xlsm *.xlsb *.pdf *.msg *.eml *.zip *.7z *.rar *.db *.sqlite *.sqlite3 *.mdb *.accdb
 if errorlevel 8 echo ATENCAO: parte da copia falhou. Confira a pasta 2_CODIGOS.
 echo.
 echo Copiado para "2_CODIGOS\%NOMEORIGEM%"
@@ -133,6 +134,7 @@ echo   1_DOSSIE_MD        arquivos .md do Prompt A, ou o .zip que o Claude gerou
 echo   2_CODIGOS          INVENTARIO_DE_CODIGOS.md e os codigos do Prompt C
 echo   3_ANEXOS           modelos e exemplos, sem dados pessoais
 echo   4_PROJETOS_CLAUDE  arquivos PROJETO_nome.md do Prompt B
+echo   5_SKILLS           DOSSIE_SKILLS.zip do Prompt D, so a copia limpa
 echo.
 echo Quando terminar, volte aqui e tecle qualquer tecla para verificar e zipar.
 pause >nul
@@ -147,7 +149,7 @@ for /r "%DESTINO%" %%A in (*.pfx *.p12 *.pem *.key *.kdbx *.env credentials*.jso
   echo   ARQUIVO SENSIVEL: %%A
   set "ACHOU=1"
 )
-findstr /s /i /m /r /c:"senha *[=:]" /c:"password *[=:]" /c:"passwd *[=:]" /c:"pwd *[=:]" /c:"token *[=:]" /c:"api_key *[=:]" /c:"apikey *[=:]" /c:"secret *[=:]" /c:"BEGIN .*PRIVATE KEY" "%DESTINO%\*.py" "%DESTINO%\*.bat" "%DESTINO%\*.cmd" "%DESTINO%\*.ps1" "%DESTINO%\*.vbs" "%DESTINO%\*.bas" "%DESTINO%\*.sql" "%DESTINO%\*.ini" "%DESTINO%\*.cfg" "%DESTINO%\*.conf" "%DESTINO%\*.json" "%DESTINO%\*.yaml" "%DESTINO%\*.yml" "%DESTINO%\*.xml" "%DESTINO%\*.ipynb" "%DESTINO%\*.txt" > "%TEMP%\dossie_hti_verificacao.txt" 2>nul
+findstr /s /i /m /r /c:"senha *[=:]" /c:"password *[=:]" /c:"passwd *[=:]" /c:"pwd *[=:]" /c:"token *[=:]" /c:"api_key *[=:]" /c:"apikey *[=:]" /c:"secret *[=:]" /c:"BEGIN .*PRIVATE KEY" "%DESTINO%\*.py" "%DESTINO%\*.bat" "%DESTINO%\*.cmd" "%DESTINO%\*.ps1" "%DESTINO%\*.vbs" "%DESTINO%\*.bas" "%DESTINO%\*.sql" "%DESTINO%\*.ini" "%DESTINO%\*.cfg" "%DESTINO%\*.conf" "%DESTINO%\*.json" "%DESTINO%\*.yaml" "%DESTINO%\*.yml" "%DESTINO%\*.xml" "%DESTINO%\*.ipynb" "%DESTINO%\*.txt" "%DESTINO%\*.js" "%DESTINO%\*.ts" "%DESTINO%\*.sh" "%DESTINO%\2_CODIGOS\*.md" "%DESTINO%\5_SKILLS\*.md" > "%TEMP%\dossie_hti_verificacao.txt" 2>nul
 for /f "usebackq delims=" %%L in ("%TEMP%\dossie_hti_verificacao.txt") do (
   echo   REVISAR O CONTEUDO: %%L
   set "ACHOU=1"
@@ -255,5 +257,13 @@ exit /b
 :leia_projetos
 > "%~1" echo 4_PROJETOS_CLAUDE - um arquivo PROJETO_nome.md por Projeto do Claude, Prompt B.
 >>"%~1" echo Se tiver os arquivos originais de um projeto, crie uma subpasta com o nome dele e copie para la.
+>>"%~1" echo Pode apagar este arquivo.
+exit /b
+
+:leia_skills
+> "%~1" echo 5_SKILLS - suas skills e personalizacoes do Claude, Prompt D.
+>>"%~1" echo Coloque aqui o DOSSIE_SKILLS.zip que o Claude gerou, do jeito que veio, ou os arquivos dele.
+>>"%~1" echo Nao coloque os arquivos originais baixados em Customize, Skills: vai so a copia limpa que o Claude entregou.
+>>"%~1" echo Nao tem skills? Coloque assim mesmo o que o Prompt D gerou.
 >>"%~1" echo Pode apagar este arquivo.
 exit /b

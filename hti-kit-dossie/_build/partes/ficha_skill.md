@@ -1,0 +1,16 @@
+### {ID} — {nome da skill}
+- **De onde veio:** criada por mim, criada com a ajuda do Claude numa conversa, enviada por mim (de onde tirei) ou adaptada de outra skill.
+- **Onde está:** Customize › Skills, ~/.claude/skills, pasta .claude/skills de um projeto, ou plugin do Cowork.
+- **Descrição:** o texto literal do campo description.
+- **O que faz:** uma ou duas frases.
+- **Quando é acionada:** os pedidos ou as situações em que o Claude usa a skill.
+- **Rotina atendida:** o ID e o nome da rotina (R01, R02...), se souber.
+- **Arquivos:** cada arquivo da skill (SKILL.md, scripts, modelos, referências), com uma linha sobre cada um, e o que ficou fora da cópia limpa.
+- **Scripts e dependências:** linguagens, bibliotecas, programas e sites usados.
+- **Ferramentas e conectores:** e-mail, Drive, planilhas e sistemas que ela lê ou altera.
+- **Configuração e segredos:** ONDE ficam e os NOMES. Nunca os valores.
+- **Uso:** com que frequência e se ainda está em uso.
+- **Funciona bem?** resultados, erros conhecidos e as correções que eu sempre faço.
+- **Riscos:** o que pode dar errado se um agente usar a skill sozinho (envia e-mail, grava em sistema, sobrescreve planilha).
+- **Reaproveitamento pelo agente:** alto, médio ou baixo, e o que precisaria mudar.
+- **Origem:** [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].

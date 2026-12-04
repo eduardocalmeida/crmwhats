@@ -25,13 +25,13 @@ Termos de busca:
 - Rotina e comunicação: e-mail, responder, cliente, fornecedor, follow-up, status, prazo, cobrança, relatório, planilha, Excel, fórmula, PROCV, tabela dinâmica, sistema, cadastro, conferência, checklist, modelo.
 - Comércio exterior: importação, exportação, processo, DUIMP, DI, DU-E, LI, LPCO, Siscomex, Portal Único, Catálogo de Produtos, NCM, classificação fiscal, Incoterm, invoice, packing list, BL, AWB, CRT, certificado de origem, frete, cotação, booking, armador, agente de carga, despachante, desembaraço, canal, parametrização, exigência, numerário, câmbio, demurrage, free time, Mercante, AFRMM, drawback, ex-tarifário, ICMS, armazenagem, porto, aeroporto, transit time, rastreamento.
 - Automação: Python, script, código, .bat, PowerShell, macro, VBA, robô, Selenium, API, pandas, openpyxl, Outlook, agendador de tarefas.
-- Uso do Claude: prompt, instrução, "sempre que", "a partir de agora", modelo, projeto.
+- Uso do Claude: prompt, instrução, "sempre que", "a partir de agora", modelo, projeto, skill, estilo.
 
 **Se você não consegue buscar nas conversas anteriores**, diga isso e use o modo entrevista: perguntas em rodadas de no máximo 5, nesta ordem: minha função e um dia típico; rotinas diárias; rotinas semanais e mensais; sistemas; e-mails; planilhas e documentos; automações e códigos; prompts que eu uso; problemas e exceções. No máximo 6 rodadas. Peça exemplos (e-mails, mensagens, trechos de planilha) já sem dados pessoais.
 
 **Etapa 2. Confirmação comigo (uma rodada só).** Pare e me mostre:
 1. as rotinas que você encontrou, com nome e uma linha cada;
-2. os sistemas, planilhas, automações e prompts encontrados (só os nomes);
+2. os sistemas, planilhas, automações, prompts e skills encontrados (só os nomes);
 3. a lista "O que mais eu faço no computador", abaixo, para eu marcar o que faltou, porque o agente vai assumir também as tarefas em que eu nunca usei o Claude;
 4. até 10 perguntas objetivas sobre o que ficou faltando, principalmente volumes, tempos, regras de decisão e exceções.
 
@@ -52,7 +52,7 @@ Espere a minha resposta. Se eu disser "pode gerar", gere com o que tiver e regis
 - Um parágrafo sobre a confiança: o que está sólido e o que está fraco.
 
 **01_PERFIL_E_ESCOPO.md**
-Função e responsabilidades; tipos de operação (importação, exportação; modais marítimo, aéreo e rodoviário); clientes e áreas atendidas; um dia típico, hora a hora; picos e sazonalidade; com quem eu interajo (papéis); como e com que frequência uso o Claude.
+Função e responsabilidades; tipos de operação (importação, exportação; modais marítimo, aéreo e rodoviário); clientes e áreas atendidas; um dia típico, hora a hora; picos e sazonalidade; com quem eu interajo (papéis); como e com que frequência uso o Claude (conversas, Projetos, skills, Claude Code, Cowork).
 
 **02_ROTINAS.md**
 Comece com uma tabela-resumo: ID | rotina | frequência | tempo por semana | sistemas | potencial para agente. Depois, uma ficha por rotina, com IDs R01, R02, R03..., neste modelo:
@@ -76,7 +76,7 @@ Tabela: sistema | para que uso | tipo (site, programa, planilha, e-mail, portal 
 - Relatórios que produzo: para quem, frequência, formato e campos.
 
 **06_PROMPTS_QUE_FUNCIONAM.md**
-Para cada prompt que uso: título; quando uso; o texto completo do prompt; um exemplo de entrada (anonimizado); o resultado esperado; os ajustes que costumo fazer depois; se funciona sempre ou às vezes falha. No fim, as instruções permanentes que eu já te dei ("sempre faça assim", estilo, formato preferido).
+Para cada prompt que uso: título; quando uso; o texto completo do prompt; um exemplo de entrada (anonimizado); o resultado esperado; os ajustes que costumo fazer depois; se funciona sempre ou às vezes falha. No fim, as instruções permanentes que eu já te dei ("sempre faça assim", estilo, formato preferido) e a lista das skills que eu uso: nome, para que serve e em que rotina. Os arquivos das skills vêm com o Prompt D.
 
 **07_AUTOMACOES_E_CODIGOS.md**
 Uma ficha por código ou automação que aparece nas conversas (Python, .bat, PowerShell, VBA, Power Automate, fórmulas avançadas), com IDs A01, A02..., e a conversa onde está a versão mais recente (data e título). Não copie o código inteiro aqui: o código real vai ser copiado do meu computador, com o Prompt C. Exceção: se eu disser que não tenho mais o arquivo, reproduza a última versão completa num arquivo separado, CODIGO_RECUPERADO_{nome}.txt. Modelo da ficha:

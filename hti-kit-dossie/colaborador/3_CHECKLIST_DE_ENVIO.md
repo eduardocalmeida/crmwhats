@@ -8,6 +8,7 @@ Marque cada item antes de zipar.
 - [ ] Respondi às perguntas do Claude, ou o que ficou sem resposta está no `11_PENDENCIAS_E_PERGUNTAS.md`.
 - [ ] Rodei o **Prompt B** em cada Projeto de trabalho (ou não uso Projetos).
 - [ ] Rodei o **Prompt C** e copiei os códigos para `2_CODIGOS` (ou não tenho códigos).
+- [ ] Rodei o **Prompt D** e salvei em `5_SKILLS` o `DOSSIE_SKILLS.zip`, com todas as skills que criei ou enviei.
 - [ ] Coloquei em `3_ANEXOS` modelos e exemplos que ajudam a entender o meu trabalho.
 
 ## Segurança e privacidade
@@ -16,6 +17,7 @@ Marque cada item antes de zipar.
 - [ ] Nenhum arquivo `.env` e nenhuma pasta `venv`, `.venv`, `__pycache__`, `.git` ou `node_modules`.
 - [ ] Nenhum CPF, telefone ou e-mail de pessoas; nenhuma base inteira de clientes.
 - [ ] Nenhuma conversa pessoal.
+- [ ] Em `5_SKILLS` vai só a cópia limpa entregue pelo Claude, não os arquivos originais baixados.
 
 ## Pasta e envio
 
