@@ -1,0 +1,11 @@
+﻿2_CODIGOS — seus códigos e automações (Prompt C)
+
+Coloque aqui:
+- o INVENTARIO_DE_CODIGOS.md gerado pelo Prompt C;
+- a cópia dos códigos, uma subpasta por automação (exemplo: conferencia_invoice);
+- as macros do Excel exportadas como .bas (Alt+F11, botão direito no módulo, Exportar arquivo).
+
+Não coloque: senhas, arquivos .env, certificados (.pfx, .p12, .pem, .key),
+pastas venv, .venv, __pycache__, .git ou node_modules, planilhas com dados reais, arquivos grandes.
+
+Não tem códigos? Deixe a pasta vazia. Pode apagar este arquivo.

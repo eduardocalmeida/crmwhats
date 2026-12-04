@@ -1,0 +1,3 @@
+# O zip do kit e o entregavel para os colaboradores: precisa ir para o repositorio,
+# apesar da regra dist/ do .gitignore da raiz.
+!dist/

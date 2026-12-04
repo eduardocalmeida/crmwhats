@@ -1,0 +1,7 @@
+﻿4_PROJETOS_CLAUDE — um arquivo por Projeto do Claude (Prompt B)
+
+Coloque aqui os arquivos PROJETO_nome.md gerados pelo Prompt B.
+Se você tem os arquivos originais que subiu num projeto (modelos, planilhas, manuais),
+crie uma subpasta com o nome do projeto e copie para lá.
+
+Não usa Projetos no Claude? Deixe a pasta vazia. Pode apagar este arquivo.

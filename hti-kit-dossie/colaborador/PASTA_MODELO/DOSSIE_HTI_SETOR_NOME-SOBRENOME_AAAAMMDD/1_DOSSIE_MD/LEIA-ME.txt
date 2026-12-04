@@ -1,0 +1,10 @@
+﻿1_DOSSIE_MD — arquivos do Prompt A (dossiê mestre)
+
+Coloque aqui os arquivos .md que o Claude gerou com o Prompt A,
+de 00_INDICE.md a 11_PENDENCIAS_E_PERGUNTAS.md, ou o .zip que ele gerou, do jeito que veio.
+
+Se o Claude escreveu tudo na conversa, salve como DOSSIE_COMPLETO.md no Bloco de Notas
+(Tipo: Todos os arquivos; Codificação: UTF-8). Se vierem várias partes:
+DOSSIE_COMPLETO_parte1.md, DOSSIE_COMPLETO_parte2.md e assim por diante.
+
+Pode apagar este arquivo.

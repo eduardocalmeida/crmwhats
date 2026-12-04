@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Dossiê HTI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE work: a field guide handed to colleagues, plain, exact and friendly
+   IDEA a container shipping route: five ports between the desk and the delivery
+   PICTURE sea lane with five port stations; a yellow container sails to the chosen step
+   COLOUR container yellow and black on white, signal-blue sea; night port keeps the yellow under dark water
+   TYPE Big Shoulders Stencil Display (container lettering) + Inter
+   LAYOUT yellow title band, full-width sea band with the route, then steps as text beside the prompt; one column on phones */
+:root{color-scheme:light;--bg:#fff;--ink:#121316;--mut:#4a4f57;--y:#ffc20e;--yk:#121316;--blue:#1f4fd1;--sea:#1f4fd1;--sea2:#15379b;--panel:#f3f4f6;--line:#d7dae0;--code:#101318;--codeink:#e9ecf1;--no:#b3261e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--ink:#e9edf3;--mut:#a7afbb;--y:#f2b705;--blue:#8fabff;--sea:#0c1d57;--sea2:#060f33;--panel:#161b23;--line:#2b323d;--code:#090c11;--codeink:#e9ecf1;--no:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1117;--ink:#e9edf3;--mut:#a7afbb;--y:#f2b705;--blue:#8fabff;--sea:#0c1d57;--sea2:#060f33;--panel:#161b23;--line:#2b323d;--code:#090c11;--codeink:#e9ecf1;--no:#ff8a80}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num,.facts dd{font-family:"Big Shoulders Stencil Display","Big Shoulders Stencil",Impact,"Arial Narrow",sans-serif;font-weight:800}
+h1{font-size:clamp(40px,5.4vw,52px);line-height:1.05;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,34px);line-height:1.05;margin:0 0 18px;display:flex;align-items:center;gap:12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}
+code,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+.top{background:var(--y);color:var(--yk);padding-bottom:28px}
+.top a{color:var(--yk)}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:17px;max-width:62ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.facts div{border-top:3px solid var(--yk);padding-top:8px}
+.facts dt{font-size:14px}
+.facts dd{margin:0;font-size:32px;line-height:1.1;white-space:nowrap}
+.when{grid-column:1/-1;font-size:14px;margin:0}
+.sea{background:linear-gradient(180deg,var(--sea),var(--sea2));color:#fff;padding-block:18px 22px}
+.fig{position:relative;height:262px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;border-top:1px solid rgba(255,255,255,.22);padding-top:14px;margin-top:4px}
+.cap p{margin:0;max-width:70ch}
+.cap b{font-weight:700}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--y);color:#121316;font-weight:700;text-decoration:none;white-space:nowrap}
+.go:focus-visible,.btn:focus-visible,.toc a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#route .lane{fill:none;stroke:rgba(255,255,255,.15);stroke-width:18;stroke-linecap:round}
+#route .dash{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 11;stroke-linecap:round}
+#route .wv{fill:none;stroke:rgba(255,255,255,.2);stroke-width:2;stroke-linecap:round}
+#route .sh{fill:rgba(0,0,0,.3)}
+#route .disc{fill:#fff;stroke:#0a1a4d;stroke-width:3}
+#route .on .disc{fill:var(--y)}
+#route .ring{fill:none;stroke:rgba(0,0,0,.14);stroke-width:2}
+#route .n{font-family:"Big Shoulders Stencil Display","Big Shoulders Stencil",Impact,sans-serif;font-weight:800;font-size:25px;fill:#121316;text-anchor:middle;dominant-baseline:central}
+#route .t,#route .s{fill:#fff;paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+#route .t{font:700 16px Inter,"Segoe UI",sans-serif}
+#route .s{font:400 14px Inter,"Segoe UI",sans-serif;fill:rgba(255,255,255,.86)}
+#route .stn{cursor:pointer;outline:none}
+#route .stn:focus-visible .disc{stroke:var(--y);stroke-width:6}
+#tok{transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+#tok .box{fill:var(--y);stroke:#121316;stroke-width:2}
+#tok .rib{stroke:rgba(0,0,0,.24);stroke-width:1.5}
+#tok .lip{fill:rgba(255,255,255,.5)}
+#tok .lbl{font-family:"Big Shoulders Stencil Display",Impact,sans-serif;font-weight:800;font-size:14px;fill:#121316;text-anchor:middle;dominant-baseline:central}
+.toc{display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);scrollbar-width:thin}
+.toc a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+.toc a[aria-current=true]{border-bottom-color:var(--y);font-weight:700}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.sec{border-bottom:1px solid var(--line)}
+.num{display:inline-grid;place-items:center;flex:none;width:46px;height:34px;border-radius:3px;background:var(--y);color:#121316;font-size:24px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 44px;align-items:start}
+.duo.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lead{font-size:17px;color:var(--mut)}
+ol.steps{margin:0 0 20px;padding-left:22px}
+ol.steps li{margin-bottom:10px;padding-left:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.note{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:6px}
+.note h3{font-size:16px}
+.small{font-size:14px;color:var(--mut)}
+.sets{display:grid;gap:12px;margin-bottom:12px}
+.set b{display:block;font-size:17px}
+.set span{display:block;color:var(--mut);font-size:15px}
+.inout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.inout ul{list-style:none;margin:0;padding:0}
+.inout li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
+.inout li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue);transform:translateY(-1px)}
+.inout .no li::before{border-radius:0;background:linear-gradient(45deg,transparent 40%,var(--no) 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,var(--no) 40% 60%,transparent 60%)}
+.tree h3{margin-bottom:10px}
+.tree .root{font-weight:700;margin:0 0 6px;overflow-wrap:anywhere}
+.tree ul{list-style:none;margin:0 0 12px 10px;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tree li{position:relative;padding:7px 0;display:flex;flex-wrap:wrap;gap:2px 14px}
+.tree li::before{content:"";position:absolute;left:-18px;top:19px;width:14px;border-top:2px solid var(--line)}
+.tree li b{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:15px}
+.tree li span{color:var(--mut)}
+.files{columns:2 13em;column-gap:24px;margin:0 0 14px;padding:0;list-style:none}
+.files li{break-inside:avoid;padding:3px 0;font-size:15px}
+.files code{font-size:14px}
+.pbox{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--code)}
+.duo.fill{align-items:stretch}
+.fill>.tree{display:flex;flex-direction:column}
+.fill>.tree>.small{margin:auto 0 0}
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 12px 10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ph .fn{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.ph .fn span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--y);color:#121316;font:700 16px Inter,"Segoe UI",sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.btn:active{transform:translateY(1px)}
+.btn.sec2{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.st{flex-basis:100%;margin:0;font-size:14px;color:var(--mut);min-height:0}
+.st:empty{display:none}
+pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:var(--codeink);font:13.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.chk h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.chk h3 span{font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}
+.chk h4{margin:14px 0 2px;font-size:14px;color:var(--mut)}
+.chk label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.chk input:checked+span{color:var(--mut);text-decoration:line-through}
+.chk .row{display:flex;justify-content:flex-end;margin-top:14px}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:22px 44px}
+.faq p{color:var(--mut);margin:0}
+.end{background:var(--y);color:var(--yk)}
+.end p{margin:0;max-width:75ch}
+.end a{color:var(--yk)}
+@media(min-width:861px){.stick{position:sticky;top:64px}}
+@media(max-width:860px){.duo,.duo.even{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fig{height:336px}.inout{grid-template-columns:minmax(0,1fr)}.facts dd{font-size:26px}pre{min-height:22em}.go{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#tok{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap hero">
+    <div>
+      <h1>Kit Dossiê HTI</h1>
+      <p class="lede">Peça ao seu Claude tudo o que ele já sabe sobre o seu trabalho, revise e envie numa pasta zipada. É com esse material que os agentes da HTI vão aprender as rotinas com quem já faz.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Tempo total</dt><dd>1 a 2 h</dd></div>
+      <div><dt>Etapas</dt><dd>5</dd></div>
+      <div><dt>Você envia</dt><dd>1 zip</dd></div>
+    </dl>
+    <p class="when">O prazo e o local de envio estão na mensagem do seu gestor.</p>
+  </div>
+</header>
+
+<section class="band sea" aria-label="Rota do dossiê em cinco etapas">
+  <div class="wrap">
+    <div class="fig"><svg id="route" role="group" aria-label="Rota: 1 pasta, 2 Prompt A, 3 Prompt B, 4 Prompt C, 5 envio. Clique numa etapa para ver o resumo."></svg></div>
+    <div class="cap">
+      <p id="capt" aria-live="polite"><b>1. Pasta.</b> Crie a pasta do dossiê com quatro subpastas. Leva 2 minutos.</p>
+      <a class="go" id="capgo" href="#pasta">Ver a etapa</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Seções">
+  <a href="#antes">Antes de começar</a>
+  <a href="#pasta">1. Pasta</a>
+  <a href="#prompt-a">2. Prompt A</a>
+  <a href="#prompt-b">3. Prompt B</a>
+  <a href="#prompt-c">4. Prompt C</a>
+  <a href="#enviar">5. Zipar e enviar</a>
+  <a href="#duvidas">Dúvidas</a>
+</nav>
+
+<main>
+<section class="band sec" id="antes">
+  <div class="wrap">
+    <h2>Antes de começar: duas opções ligadas</h2>
+    <div class="duo even">
+      <div>
+        <p class="lead">Use o Claude no computador, pelo site claude.ai ou pelo app. Nas Configurações (Settings), confira:</p>
+        <div class="sets">
+          <div class="set panel"><b>Search and reference chats</b><span>Settings › Your Claude (na versão anterior, Settings › Memory). Deixa o Claude ler as suas conversas antigas.</span></div>
+          <div class="set panel"><b>Create and edit files</b><span>Settings › Capabilities. Deixa o Claude entregar os arquivos .md prontos para baixar.</span></div>
+        </div>
+        <p class="small">Os nomes podem mudar um pouco conforme a versão e o idioma. Não encontrou? No plano gratuito ou numa conta da empresa sem liberação do administrador, siga assim mesmo: o Claude avisa e passa a fazer perguntas para você.</p>
+      </div>
+      <div>
+        <p class="lead">O que vai no dossiê. Você revisa tudo antes de enviar.</p>
+        <div class="inout panel">
+          <div><h3>Entra</h3><ul>
+            <li>Rotinas e passo a passo</li><li>Sistemas e portais que você usa</li><li>Modelos de e-mail e mensagens</li><li>Planilhas-modelo, vazias ou com poucas linhas</li><li>Prompts que funcionam</li><li>Códigos, macros e automações</li><li>Regras, problemas, exceções e ideias</li></ul></div>
+          <div class="no"><h3>Não entra</h3><ul>
+            <li>Senhas, PINs, tokens e chaves</li><li>Certificados digitais (.pfx, .p12)</li><li>CPF, telefone e e-mail de pessoas</li><li>Bases inteiras de clientes</li><li>Conversas pessoais</li><li>Arquivos .env e pastas venv</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="pasta">
+  <div class="wrap duo fill">
+    <div>
+      <h2><span class="num">1</span>Preparar a pasta</h2>
+      <p>Crie na Área de Trabalho uma pasta com este padrão de nome, sem acentos e sem espaços:</p>
+      <p class="panel mono">DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD</p>
+      <p>Dentro dela vão quatro pastas, uma para cada tipo de material.</p>
+      <div class="note"><h3>Atalhos que vêm no kit</h3><p class="small">Copie a <code>PASTA_MODELO</code> e renomeie. Ou rode a ferramenta opcional <code>FERRAMENTA_OPCIONAL\EMPACOTAR_DOSSIE.bat</code>: ela cria a pasta, copia os seus códigos sem senhas nem pastas pesadas, procura arquivos sensíveis e gera o zip.</p></div>
+    </div>
+    <div class="tree panel" aria-label="Estrutura da pasta">
+      <p class="root mono">DOSSIE_HTI_IMPORTACAO_MARIA-SOUZA_20261210</p>
+      <ul>
+        <li><b>1_DOSSIE_MD</b><span>arquivos .md do Prompt A</span></li>
+        <li><b>2_CODIGOS</b><span>seus códigos e o inventário do Prompt C</span></li>
+        <li><b>3_ANEXOS</b><span>modelos e exemplos, sem dados sensíveis</span></li>
+        <li><b>4_PROJETOS_CLAUDE</b><span>um arquivo por projeto, do Prompt B</span></li>
+      </ul>
+      <p class="small">Nome de exemplo: use o seu setor, o seu nome e a data de hoje.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="prompt-a">
+  <div class="wrap duo fill">
+    <div>
+      <h2><span class="num">2</span>Prompt A: o dossiê mestre</h2>
+      <p class="lead">Todos fazem. O Claude varre as suas conversas, faz perguntas e monta 12 arquivos.</p>
+      <ol class="steps">
+        <li>Abra uma <b>conversa nova</b> no Claude, <b>fora de qualquer projeto</b>.</li>
+        <li>Copie o prompt, cole na conversa e preencha nome, setor e função no começo. Ou anexe o arquivo <code>PROMPTS\PROMPT_A_DOSSIE_MESTRE.md</code> e escreva "Siga as instruções do arquivo anexo".</li>
+        <li>Ele vai parar com uma lista de rotinas e perguntas. Responda com calma e inclua as tarefas em que você nunca usou o Claude.</li>
+        <li>Leia os arquivos gerados. Corrija na conversa o que estiver errado e peça para gerar de novo.</li>
+        <li>Baixe os arquivos, ou o zip, para a pasta <code>1_DOSSIE_MD</code>.</li>
+      </ol>
+      <h3>O que o Claude entrega</h3>
+      <ul class="files">
+        <li><code>00</code> Índice e conversas lidas</li><li><code>01</code> Perfil e escopo</li><li><code>02</code> Rotinas, uma ficha cada</li><li><code>03</code> Sistemas e acessos</li><li><code>04</code> E-mails e comunicação</li><li><code>05</code> Planilhas e documentos</li><li><code>06</code> Prompts que funcionam</li><li><code>07</code> Automações e códigos</li><li><code>08</code> Regras e glossário</li><li><code>09</code> Problemas e riscos</li><li><code>10</code> Oportunidades para agentes</li><li><code>11</code> Pendências e perguntas</li>
+      </ul>
+      <div class="note"><h3>Sem arquivos para baixar?</h3><p class="small">O Claude escreve tudo na conversa. Copie cada parte com o botão do bloco, cole no Bloco de Notas e salve como <code>DOSSIE_COMPLETO.md</code> (Tipo: Todos os arquivos; Codificação: UTF-8). Se parar no meio, escreva "continue".</p></div>
+    </div>
+    <div class="pbox">
+      <div class="ph"><div class="fn">PROMPT_A_DOSSIE_MESTRE.md<span>192 linhas</span></div><button class="btn" type="button" data-alvo="pa">Copiar prompt</button><p class="st" aria-live="polite"></p></div>
+      <pre id="pa" tabindex="0"># PROMPT A — Dossiê mestre do meu trabalho (HTI)
+
+Meus dados (se algum ficar em branco, pergunte antes de gerar os arquivos):
+- Nome:
+- Setor:
+- Função:
+
+## Contexto
+
+Eu trabalho na HTI, empresa de comércio exterior. A HTI está passando para agentes de IA o trabalho feito no computador: responder e-mails, preencher planilhas, alimentar sistemas e conferir documentos. Antes disso, quer registrar tudo o que eu já faço e o que já construí com a sua ajuda.
+
+Quem vai ler o resultado: a equipe que monta os agentes da HTI e outra instância do Claude, que vai usar este material para escrever prompts, desenhar as rotinas dos agentes e montar a base de conhecimento deles. Escreva para quem não conhece o meu trabalho: seja específico, dê exemplos e use os nomes reais de sistemas, telas, planilhas, documentos e clientes.
+
+## Sua tarefa
+
+Montar um dossiê completo e fiel do meu trabalho a partir de três fontes: (1) as nossas conversas anteriores; (2) o que você guarda na memória sobre mim; (3) as minhas respostas nesta conversa. O resultado são os 12 arquivos .md descritos em "Arquivos do dossiê".
+
+## Como trabalhar
+
+**Etapa 0. Diagnóstico.** Comece dizendo, em até 5 linhas: se consegue buscar nas minhas conversas anteriores; se tem memória sobre mim; se consegue criar arquivos para eu baixar; quantas conversas de trabalho espera encontrar. Não pare aqui: siga direto para a Etapa 1.
+
+**Etapa 1. Varredura das conversas anteriores.**
+- Use a busca de conversas muitas vezes (no mínimo 25 buscas), com os termos abaixo e com os que aparecerem pelo caminho.
+- Percorra também a lista de conversas recentes, página por página, até o início do histórico ou até 12 meses atrás.
+- Para cada conversa de trabalho, anote data, título, assunto e rotina relacionada (essa lista vai para o 00_INDICE.md).
+- Ignore as conversas pessoais.
+
+Termos de busca:
+- Rotina e comunicação: e-mail, responder, cliente, fornecedor, follow-up, status, prazo, cobrança, relatório, planilha, Excel, fórmula, PROCV, tabela dinâmica, sistema, cadastro, conferência, checklist, modelo.
+- Comércio exterior: importação, exportação, processo, DUIMP, DI, DU-E, LI, LPCO, Siscomex, Portal Único, Catálogo de Produtos, NCM, classificação fiscal, Incoterm, invoice, packing list, BL, AWB, CRT, certificado de origem, frete, cotação, booking, armador, agente de carga, despachante, desembaraço, canal, parametrização, exigência, numerário, câmbio, demurrage, free time, Mercante, AFRMM, drawback, ex-tarifário, ICMS, armazenagem, porto, aeroporto, transit time, rastreamento.
+- Automação: Python, script, código, .bat, PowerShell, macro, VBA, robô, Selenium, API, pandas, openpyxl, Outlook, agendador de tarefas.
+- Uso do Claude: prompt, instrução, "sempre que", "a partir de agora", modelo, projeto.
+
+**Se você não consegue buscar nas conversas anteriores**, diga isso e use o modo entrevista: perguntas em rodadas de no máximo 5, nesta ordem: minha função e um dia típico; rotinas diárias; rotinas semanais e mensais; sistemas; e-mails; planilhas e documentos; automações e códigos; prompts que eu uso; problemas e exceções. No máximo 6 rodadas. Peça exemplos (e-mails, mensagens, trechos de planilha) já sem dados pessoais.
+
+**Etapa 2. Confirmação comigo (uma rodada só).** Pare e me mostre:
+1. as rotinas que você encontrou, com nome e uma linha cada;
+2. os sistemas, planilhas, automações e prompts encontrados (só os nomes);
+3. a lista "O que mais eu faço no computador", abaixo, para eu marcar o que faltou, porque o agente vai assumir também as tarefas em que eu nunca usei o Claude;
+4. até 10 perguntas objetivas sobre o que ficou faltando, principalmente volumes, tempos, regras de decisão e exceções.
+
+O que mais eu faço no computador (para eu marcar): abertura e cadastro de processos; acompanhamento de embarques e rastreamento; cotação de frete e seguro; booking com armador ou agente de carga; conferência de invoice, packing list e BL, AWB ou CRT; classificação fiscal (NCM) e Catálogo de Produtos; registro ou acompanhamento de DUIMP, DI, DU-E e LI/LPCO; cálculo de impostos e pedido de numerário; câmbio e pagamentos ao exterior; controle de free time e demurrage; agendamento de retirada e entrega; atualização de planilhas de controle; relatórios de status para clientes; respostas a e-mails de clientes, fornecedores e parceiros; lançamentos no sistema interno (ERP); faturamento e cobrança; organização e arquivamento de documentos; outras.
+
+Espere a minha resposta. Se eu disser "pode gerar", gere com o que tiver e registre as lacunas no 11_PENDENCIAS_E_PERGUNTAS.md.
+
+**Etapa 3. Gerar os arquivos** descritos a seguir, seguindo as regras.
+
+**Etapa 4. Conferir e entregar**, como está em "Antes de entregar, confira" e "Como entregar".
+
+## Arquivos do dossiê
+
+**00_INDICE.md**
+- Cabeçalho: nome, setor, função, data de geração, fontes usadas (conversas, memória, entrevista), período coberto pelas conversas e número de conversas de trabalho consultadas.
+- Tabela dos arquivos: arquivo | o que contém | quantidade de itens.
+- Tabela "Conversas consultadas": data | título | assunto | rotina relacionada.
+- Um parágrafo sobre a confiança: o que está sólido e o que está fraco.
+
+**01_PERFIL_E_ESCOPO.md**
+Função e responsabilidades; tipos de operação (importação, exportação; modais marítimo, aéreo e rodoviário); clientes e áreas atendidas; um dia típico, hora a hora; picos e sazonalidade; com quem eu interajo (papéis); como e com que frequência uso o Claude.
+
+**02_ROTINAS.md**
+Comece com uma tabela-resumo: ID | rotina | frequência | tempo por semana | sistemas | potencial para agente. Depois, uma ficha por rotina, com IDs R01, R02, R03..., neste modelo:
+
+```markdown
+### {ID} — {nome curto da rotina}
+- **Objetivo:** para que serve, em uma frase.
+- **Gatilho:** o que faz a rotina começar (e-mail de cliente, chegada de documento, data fixa, mudança de status num sistema).
+- **Frequência e volume:** por exemplo, diária, cerca de 15 processos por dia; picos (fim de mês, chegada de navio).
+- **Tempo gasto:** por execução e por semana (estimativa).
+- **Entradas:** documentos, e-mails, planilhas e sistemas consultados.
+- **Passo a passo:**
+  1. {passo, com o sistema, a tela ou o arquivo usado}
+  2. {próximo passo}
+- **Regras de decisão:** "se X, então Y"; prazos, tolerâncias, prioridades, exceções por cliente.
+- **Saídas:** o que é produzido ou atualizado (e-mail, planilha, registro em sistema, documento).
+- **Quem participa:** papéis internos e externos, sem nomes de pessoas.
+- **Problemas comuns:** o que costuma dar errado e como se resolve.
+- **Como o Claude ajuda hoje:** o que ele faz nesta rotina e quais prompts eu uso (texto completo na parte de prompts).
+- **Automação existente:** script, macro ou planilha automatizada (detalhes na parte de automações), ou "nenhuma".
+- **Potencial para agente:** alto, médio ou baixo, e por quê; o que deve continuar com aprovação humana.
+- **Exemplo real (anonimizado):** um caso concreto, do começo ao fim.
+- **Origem:** [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+```
+
+**03_SISTEMAS_E_ACESSOS.md**
+Tabela: sistema | para que uso | tipo (site, programa, planilha, e-mail, portal de cliente) | o que consulto | o que preencho ou gravo | como acesso (login, certificado digital, VPN; sem credenciais) | frequência | observações (lentidão, captcha, horários, quedas). Inclua os portais do governo (Portal Único Siscomex, Mercante, Receita Federal, Sefaz), sites de armadores e agentes de carga, o sistema interno da HTI, e-mail, planilhas, pastas de rede e bancos.
+
+**04_EMAILS_E_COMUNICACAO.md**
+- Tabela dos tipos de mensagem que recebo: tipo | quem envia (papel) | canal (e-mail, WhatsApp, Teams) | volume por semana | o que faço | prazo de resposta.
+- Regras de triagem e de prioridade.
+- Modelos de resposta completos, com {variáveis}, idioma (português, inglês, espanhol), tom e assinatura.
+- Mensagens que pedem cuidado especial: reclamação, cobrança, problema na alfândega, atraso.
+
+**05_PLANILHAS_E_DOCUMENTOS.md**
+- Planilhas: arquivo | onde fica | finalidade | abas | colunas principais (nome, significado, de onde vem o dado) | fórmulas ou macros importantes | quem usa | quando é atualizada.
+- Documentos de comex que manuseio: tipo | o que confiro | erros comuns | onde arquivo | padrão de nome do arquivo.
+- Relatórios que produzo: para quem, frequência, formato e campos.
+
+**06_PROMPTS_QUE_FUNCIONAM.md**
+Para cada prompt que uso: título; quando uso; o texto completo do prompt; um exemplo de entrada (anonimizado); o resultado esperado; os ajustes que costumo fazer depois; se funciona sempre ou às vezes falha. No fim, as instruções permanentes que eu já te dei ("sempre faça assim", estilo, formato preferido).
+
+**07_AUTOMACOES_E_CODIGOS.md**
+Uma ficha por código ou automação que aparece nas conversas (Python, .bat, PowerShell, VBA, Power Automate, fórmulas avançadas), com IDs A01, A02..., e a conversa onde está a versão mais recente (data e título). Não copie o código inteiro aqui: o código real vai ser copiado do meu computador, com o Prompt C. Exceção: se eu disser que não tenho mais o arquivo, reproduza a última versão completa num arquivo separado, CODIGO_RECUPERADO_{nome}.txt. Modelo da ficha:
+
+```markdown
+### {ID} — {nome da automação}
+- **Arquivos:** caminho de cada arquivo (exemplo: 2_CODIGOS/conferencia_invoice/main.py).
+- **Tecnologia:** Python (versão), .bat, PowerShell, VBA/macro, Power Automate, fórmulas.
+- **O que faz:** uma frase.
+- **Rotina atendida:** o ID da rotina, se houver.
+- **Como roda:** duplo clique, agendador de tarefas, botão no Excel, linha de comando; com que frequência.
+- **Entradas:** pastas, arquivos, sites, sistemas e caixas de e-mail que lê (caminhos e endereços, sem credenciais).
+- **Saídas:** arquivos gerados, e-mails enviados, sistemas alimentados.
+- **Dependências:** bibliotecas e versões, programas (Excel, Outlook, Chrome e ChromeDriver), drivers, pastas de rede.
+- **Configuração e segredos:** ONDE ficam (arquivo .env, variável de ambiente, dentro do código) e os NOMES das variáveis. Nunca os valores.
+- **Caminhos fixos:** caminhos escritos no código que precisam mudar para rodar em outra máquina.
+- **Estado:** em uso diário, em uso eventual, protótipo ou abandonado.
+- **Limitações e erros conhecidos:**
+- **Riscos:** o que pode dar errado se rodar sozinho (envia e-mail sem revisão, grava em sistema, sobrescreve planilha).
+- **Como testar com segurança:**
+- **Reaproveitamento pelo agente:** alto, médio ou baixo, e por quê.
+- **Origem:** [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+```
+
+**08_REGRAS_DE_NEGOCIO_E_CONHECIMENTO.md**
+Regras de negócio (por cliente, por tipo de operação, por modal); checklists de conferência; prazos legais e operacionais que eu acompanho; critérios de decisão; o conhecimento que só a experiência ensina; fontes de consulta (sites, normas, tabelas). Termine com a seção "Glossário": siglas e jargões usados na HTI, com o significado.
+
+**09_PROBLEMAS_EXCECOES_E_RISCOS.md**
+Tabela: problema | frequência | impacto (multa, atraso, custo, cliente insatisfeito) | como percebo | como resolvo | como evitar. Depois, os pontos em que um erro de um agente sairia caro.
+
+**10_OPORTUNIDADES_PARA_AGENTES.md**
+- Tabela de prioridade: rotina | horas por semana | frequência | risco de erro | facilidade | prioridade sugerida.
+- Para as 3 a 5 primeiras: como um agente faria, passo a passo; que acessos precisaria; onde precisa de aprovação humana; como medir se deu certo.
+- O que não deve ser automatizado, e por quê.
+
+**11_PENDENCIAS_E_PERGUNTAS.md**
+Perguntas em aberto (para mim ou para o gestor); itens marcados como [SUPOSIÇÃO] que precisam de validação; anexos que valeria a pena incluir na pasta 3_ANEXOS (modelos de planilha sem dados, exemplos de e-mail, checklists).
+
+## Regras (valem para tudo o que você gerar)
+
+**Segurança. Nunca escreva:**
+- senhas, PINs, tokens, chaves de API, códigos de verificação ou respostas de segurança;
+- senhas ou arquivos de certificado digital (A1, A3, .pfx, .p12);
+- dados de acesso a bancos e corretoras de câmbio, números completos de cartão ou de conta.
+
+Se algo assim aparecer, registre só onde é usado. Exemplo: "acesso ao Portal Único com certificado digital A3 (credencial não incluída)".
+
+**Privacidade**
+- Pessoas: troque o nome pelo papel ("analista de importação do cliente", "despachante", "atendente do armador"). Troque CPF, telefone, e-mail e endereço de pessoas por [CPF], [TELEFONE], [E-MAIL] e [ENDEREÇO].
+- Empresas (clientes, fornecedores, armadores, agentes de carga, transportadoras, despachantes) podem ser citadas pelo nome quando isso ajuda a entender uma rotina ou uma regra.
+- Conversas pessoais (saúde, família, finanças pessoais, qualquer assunto fora do trabalho) ficam de fora. Não cite nem resuma.
+
+**Fidelidade**
+- Marque a origem de cada informação importante:
+  - [CONFIRMADO]: eu confirmei nesta conversa;
+  - [HISTÓRICO]: veio das conversas anteriores, da sua memória ou dos arquivos;
+  - [SUPOSIÇÃO]: dedução sua, que ainda precisa ser validada.
+- Não invente. O que você não souber vira pergunta na seção ou no arquivo de pendências.
+- Seja específico: "planilha CONTROLE_EMBARQUES.xlsx, aba Import, coluna H = data de atracação" vale mais que "uma planilha de controle".
+- Modelos de texto que eu uso (e-mails, mensagens, relatórios, prompts) entram completos, nunca resumidos, com as partes variáveis entre chaves: {numero_processo}, {cliente}, {data_eta}.
+
+**Formato**
+- Português do Brasil, com os termos de comex como são usados no dia a dia (DUIMP, DI, DU-E, LI, LPCO, BL, AWB, CRT, NCM, Incoterms).
+- Markdown simples: títulos com #, listas e tabelas. Sem HTML.
+- Datas no formato AAAA-MM-DD.
+- Seção sem conteúdo: escreva "Nada encontrado" e o motivo, em vez de apagar a seção.
+
+## Antes de entregar, confira
+
+Faça esta conferência e me mostre o resultado numa lista curta:
+1. Nenhuma senha, token, chave, PIN ou dado de certificado digital em nenhum arquivo.
+2. Nenhum nome de pessoa, CPF, telefone ou e-mail de pessoa: tudo trocado por papel ou marcador.
+3. Nenhuma conversa pessoal citada.
+4. Todos os arquivos e seções pedidos existem, mesmo que algum diga só "Nada encontrado" e o motivo.
+5. Toda informação importante tem a origem marcada: [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+6. Tudo o que ficou em dúvida virou pergunta objetiva nas pendências.
+7. Modelos de e-mail, mensagens e prompts estão transcritos por inteiro.
+
+Depois da lista, pergunte se eu quero corrigir ou remover algo antes de baixar.
+
+## Como entregar
+
+**Opção 1 (preferida): arquivos prontos.** Se você consegue criar arquivos:
+- crie cada arquivo separadamente, com exatamente os nomes indicados;
+- se forem vários arquivos, crie também um único .zip com todos, chamado DOSSIE_MD.zip;
+- no fim, mostre os arquivos para eu baixar (ou diga em que pasta eles estão).
+
+**Opção 2: documento único na conversa.** Se não consegue criar arquivos:
+- avise em uma frase e escreva tudo como um único documento Markdown;
+- comece cada arquivo com uma linha separadora exatamente assim: `&lt;!-- ARQUIVO: nome_do_arquivo.md --&gt;` (é a única marcação fora do Markdown);
+- coloque o documento dentro de um bloco de código aberto e fechado com quatro crases, e não três, para os blocos internos não quebrarem quando eu copiar;
+- se ficar longo, divida em partes ("Parte 1 de 3") e pare no fim de cada parte; eu digito "continue" para receber a próxima.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="prompt-b">
+  <div class="wrap duo fill">
+    <div>
+      <h2><span class="num">3</span>Prompt B: um por projeto</h2>
+      <p class="lead">Só para quem usa Projetos no Claude. As conversas de um projeto só aparecem para quem pergunta de dentro dele.</p>
+      <ol class="steps">
+        <li>Abra o projeto e comece uma <b>conversa nova dentro dele</b>.</li>
+        <li>Copie o prompt, preencha nome e setor e envie.</li>
+        <li>Salve o arquivo <code>PROJETO_nome.md</code> em <code>4_PROJETOS_CLAUDE</code>.</li>
+        <li>Tem no computador os arquivos que subiu no projeto? Copie para <code>4_PROJETOS_CLAUDE\nome-do-projeto</code>.</li>
+      </ol>
+      <p>Repita em cada projeto de trabalho usado nos últimos 12 meses.</p>
+    </div>
+    <div class="pbox">
+      <div class="ph"><div class="fn">PROMPT_B_PROJETOS_DO_CLAUDE.md<span>134 linhas</span></div><button class="btn" type="button" data-alvo="pb">Copiar prompt</button><p class="st" aria-live="polite"></p></div>
+      <pre id="pb" tabindex="0"># PROMPT B — Dossiê de um Projeto do Claude (HTI)
+
+Este prompt é usado dentro de um Projeto do Claude, numa conversa nova aberta dentro dele. Um projeto por vez.
+
+Meus dados (se algum ficar em branco, pergunte antes de gerar o arquivo):
+- Nome:
+- Setor:
+
+## Contexto
+
+Eu trabalho na HTI, empresa de comércio exterior. A HTI está passando para agentes de IA o trabalho feito no computador: responder e-mails, preencher planilhas, alimentar sistemas e conferir documentos. Antes disso, quer registrar tudo o que eu já faço e o que já construí com a sua ajuda.
+
+Quem vai ler o resultado: a equipe que monta os agentes da HTI e outra instância do Claude, que vai usar este material para escrever prompts, desenhar as rotinas dos agentes e montar a base de conhecimento deles. Escreva para quem não conhece o meu trabalho: seja específico, dê exemplos e use os nomes reais de sistemas, telas, planilhas, documentos e clientes.
+
+## Sua tarefa
+
+Documentar este Projeto do Claude: as instruções, os arquivos de conhecimento e o que foi feito nas conversas dele. O resultado é um arquivo só, PROJETO_{nome-do-projeto}.md, sem acentos nem espaços no nome.
+
+## Como trabalhar
+
+1. **Diagnóstico** (até 5 linhas): nome do projeto; se você vê as instruções do projeto; quantos arquivos de conhecimento ele tem; se consegue buscar as conversas deste projeto; se consegue criar arquivos para eu baixar. Não pare aqui.
+2. **Instruções:** transcreva as instruções do projeto literalmente, inteiras, sem resumir. Se houver senha ou dado pessoal nelas, troque por marcador e me avise.
+3. **Arquivos de conhecimento:** monte a tabela arquivo | tipo | conteúdo em 1 ou 2 linhas | ainda é atual? | tem dado sensível? Arquivos curtos que sejam modelos (de e-mail, checklist, tabela de referência) vão transcritos por inteiro no fim, na seção Anexos.
+4. **Conversas:** busque nas conversas deste projeto (várias buscas, com termos variados) e extraia rotinas, prompts, decisões e problemas.
+5. **Confirmação:** faça até 5 perguntas sobre o que ficou em dúvida e espere a minha resposta. Se eu disser "pode gerar", gere com o que tiver.
+6. **Gere o arquivo** no modelo abaixo.
+
+## Modelo do arquivo PROJETO_{nome-do-projeto}.md
+
+```markdown
+# Projeto do Claude: {nome do projeto}
+- Colaborador: {nome} | Setor: {setor} | Data: AAAA-MM-DD
+- Conversas consultadas: {quantidade}, de AAAA-MM-DD a AAAA-MM-DD
+
+## Para que serve este projeto
+
+## Instruções do projeto (texto literal)
+
+## Arquivos de conhecimento
+
+## Rotinas atendidas
+(uma ficha por rotina, no modelo abaixo, com IDs formados pela sigla do projeto: IMP-R01, IMP-R02...)
+
+## Prompts usados neste projeto (texto completo)
+
+## Resultados e qualidade
+(o que funciona bem, onde o Claude erra, correções que eu faço sempre)
+
+## Sugestões para o agente da HTI
+(o que deste projeto deve virar instrução ou base de conhecimento do agente)
+
+## Pendências e perguntas
+
+## Anexos
+(modelos curtos transcritos por inteiro)
+```
+
+Modelo da ficha de rotina:
+
+```markdown
+### {ID} — {nome curto da rotina}
+- **Objetivo:** para que serve, em uma frase.
+- **Gatilho:** o que faz a rotina começar (e-mail de cliente, chegada de documento, data fixa, mudança de status num sistema).
+- **Frequência e volume:** por exemplo, diária, cerca de 15 processos por dia; picos (fim de mês, chegada de navio).
+- **Tempo gasto:** por execução e por semana (estimativa).
+- **Entradas:** documentos, e-mails, planilhas e sistemas consultados.
+- **Passo a passo:**
+  1. {passo, com o sistema, a tela ou o arquivo usado}
+  2. {próximo passo}
+- **Regras de decisão:** "se X, então Y"; prazos, tolerâncias, prioridades, exceções por cliente.
+- **Saídas:** o que é produzido ou atualizado (e-mail, planilha, registro em sistema, documento).
+- **Quem participa:** papéis internos e externos, sem nomes de pessoas.
+- **Problemas comuns:** o que costuma dar errado e como se resolve.
+- **Como o Claude ajuda hoje:** o que ele faz nesta rotina e quais prompts eu uso (texto completo na parte de prompts).
+- **Automação existente:** script, macro ou planilha automatizada (detalhes na parte de automações), ou "nenhuma".
+- **Potencial para agente:** alto, médio ou baixo, e por quê; o que deve continuar com aprovação humana.
+- **Exemplo real (anonimizado):** um caso concreto, do começo ao fim.
+- **Origem:** [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+```
+
+## Regras (valem para tudo o que você gerar)
+
+**Segurança. Nunca escreva:**
+- senhas, PINs, tokens, chaves de API, códigos de verificação ou respostas de segurança;
+- senhas ou arquivos de certificado digital (A1, A3, .pfx, .p12);
+- dados de acesso a bancos e corretoras de câmbio, números completos de cartão ou de conta.
+
+Se algo assim aparecer, registre só onde é usado. Exemplo: "acesso ao Portal Único com certificado digital A3 (credencial não incluída)".
+
+**Privacidade**
+- Pessoas: troque o nome pelo papel ("analista de importação do cliente", "despachante", "atendente do armador"). Troque CPF, telefone, e-mail e endereço de pessoas por [CPF], [TELEFONE], [E-MAIL] e [ENDEREÇO].
+- Empresas (clientes, fornecedores, armadores, agentes de carga, transportadoras, despachantes) podem ser citadas pelo nome quando isso ajuda a entender uma rotina ou uma regra.
+- Conversas pessoais (saúde, família, finanças pessoais, qualquer assunto fora do trabalho) ficam de fora. Não cite nem resuma.
+
+**Fidelidade**
+- Marque a origem de cada informação importante:
+  - [CONFIRMADO]: eu confirmei nesta conversa;
+  - [HISTÓRICO]: veio das conversas anteriores, da sua memória ou dos arquivos;
+  - [SUPOSIÇÃO]: dedução sua, que ainda precisa ser validada.
+- Não invente. O que você não souber vira pergunta na seção ou no arquivo de pendências.
+- Seja específico: "planilha CONTROLE_EMBARQUES.xlsx, aba Import, coluna H = data de atracação" vale mais que "uma planilha de controle".
+- Modelos de texto que eu uso (e-mails, mensagens, relatórios, prompts) entram completos, nunca resumidos, com as partes variáveis entre chaves: {numero_processo}, {cliente}, {data_eta}.
+
+**Formato**
+- Português do Brasil, com os termos de comex como são usados no dia a dia (DUIMP, DI, DU-E, LI, LPCO, BL, AWB, CRT, NCM, Incoterms).
+- Markdown simples: títulos com #, listas e tabelas. Sem HTML.
+- Datas no formato AAAA-MM-DD.
+- Seção sem conteúdo: escreva "Nada encontrado" e o motivo, em vez de apagar a seção.
+
+## Antes de entregar, confira
+
+Faça esta conferência e me mostre o resultado numa lista curta:
+1. Nenhuma senha, token, chave, PIN ou dado de certificado digital em nenhum arquivo.
+2. Nenhum nome de pessoa, CPF, telefone ou e-mail de pessoa: tudo trocado por papel ou marcador.
+3. Nenhuma conversa pessoal citada.
+4. Todos os arquivos e seções pedidos existem, mesmo que algum diga só "Nada encontrado" e o motivo.
+5. Toda informação importante tem a origem marcada: [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+6. Tudo o que ficou em dúvida virou pergunta objetiva nas pendências.
+7. Modelos de e-mail, mensagens e prompts estão transcritos por inteiro.
+
+Depois da lista, pergunte se eu quero corrigir ou remover algo antes de baixar.
+
+## Como entregar
+
+**Opção 1 (preferida): arquivos prontos.** Se você consegue criar arquivos:
+- crie cada arquivo separadamente, com exatamente os nomes indicados;
+- se forem vários arquivos, crie também um único .zip com todos, chamado PROJETO_{nome-do-projeto}.zip;
+- no fim, mostre os arquivos para eu baixar (ou diga em que pasta eles estão).
+
+**Opção 2: documento único na conversa.** Se não consegue criar arquivos:
+- avise em uma frase e escreva tudo como um único documento Markdown;
+- comece cada arquivo com uma linha separadora exatamente assim: `&lt;!-- ARQUIVO: nome_do_arquivo.md --&gt;` (é a única marcação fora do Markdown);
+- coloque o documento dentro de um bloco de código aberto e fechado com quatro crases, e não três, para os blocos internos não quebrarem quando eu copiar;
+- se ficar longo, divida em partes ("Parte 1 de 3") e pare no fim de cada parte; eu digito "continue" para receber a próxima.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="prompt-c">
+  <div class="wrap duo fill">
+    <div>
+      <h2><span class="num">4</span>Prompt C: códigos e automações</h2>
+      <p class="lead">Para quem fez scripts em Python, arquivos .bat, PowerShell, macros ou outras automações.</p>
+      <h3>Com Claude Code ou Cowork</h3>
+      <ol class="steps">
+        <li>Abra o Claude Code ou o Cowork na pasta dos seus códigos.</li>
+        <li>Envie o prompt. Ele cria a pasta <code>_DOSSIE_HTI</code> com o inventário e uma cópia limpa dos códigos.</li>
+        <li>Copie o conteúdo de <code>_DOSSIE_HTI</code> para <code>2_CODIGOS</code>.</li>
+      </ol>
+      <h3>Só com o claude.ai</h3>
+      <p>Abra uma conversa nova, anexe os arquivos de código e envie o prompt. Se o site recusar um tipo de arquivo, anexe uma cópia renomeada para .txt, como <code>rodar.bat.txt</code>. Salve o inventário e os códigos em <code>2_CODIGOS</code>.</p>
+      <div class="note"><h3>Deixe de fora</h3><p class="small"><code>venv</code>, <code>.venv</code>, <code>__pycache__</code>, <code>.git</code>, <code>node_modules</code>, arquivos <code>.env</code>, certificados e planilhas com dados reais. Senha escrita no código: troque por <code>&lt;&lt;REMOVIDO&gt;&gt;</code> na cópia e avise o seu gestor. Macros do Excel: Alt+F11, botão direito no módulo › Exportar arquivo (.bas). Usa Claude Code? Faça logo: o histórico local é apagado depois de 30 dias.</p></div>
+    </div>
+    <div class="pbox">
+      <div class="ph"><div class="fn">PROMPT_C_CODIGOS_E_AUTOMACOES.md<span>144 linhas</span></div><button class="btn" type="button" data-alvo="pc">Copiar prompt</button><p class="st" aria-live="polite"></p></div>
+      <pre id="pc" tabindex="0"># PROMPT C — Dossiê dos meus códigos e automações (HTI)
+
+Onde este prompt é usado:
+- no Claude Code ou no Cowork (app do Claude para computador), aberto na pasta dos códigos; ou
+- numa conversa nova no claude.ai, com os arquivos de código anexados (.py, .bat, .ps1, .vbs, .bas, .sql e configurações sem senha).
+
+Meus dados (se algum ficar em branco, pergunte antes de gerar os arquivos):
+- Nome:
+- Setor:
+
+## Contexto
+
+Eu trabalho na HTI, empresa de comércio exterior. A HTI está passando para agentes de IA o trabalho feito no computador: responder e-mails, preencher planilhas, alimentar sistemas e conferir documentos. Antes disso, quer registrar tudo o que eu já faço e o que já construí com a sua ajuda.
+
+Quem vai ler o resultado: a equipe que monta os agentes da HTI e outra instância do Claude, que vai usar este material para escrever prompts, desenhar as rotinas dos agentes e montar a base de conhecimento deles. Escreva para quem não conhece o meu trabalho: seja específico, dê exemplos e use os nomes reais de sistemas, telas, planilhas, documentos e clientes.
+
+## Sua tarefa
+
+Inventariar e documentar todos os códigos e automações desta pasta (ou dos anexos), para que a equipe da HTI entenda cada um e decida se reaproveita, adapta ou reescreve dentro dos agentes. Não altere nenhum arquivo original.
+
+## Como trabalhar
+
+1. **Diagnóstico:** diga se você tem acesso a pastas (Claude Code ou Cowork) ou se está no chat com anexos. Mostre a árvore de pastas até 3 níveis, ignorando venv, .venv, env, __pycache__, .git, node_modules, dist e build. Não pare aqui.
+2. **Inventário:** tabela com todos os arquivos de código e de configuração: arquivo | linguagem | linhas | o que parece fazer.
+3. **Leitura:** leia cada arquivo e entenda o fluxo: ponto de entrada (main, .bat que chama o .py, macro), o que lê, o que grava, sites e sistemas que acessa, agendamentos.
+4. **Segredos:** procure senhas, tokens, chaves, usuários e caminhos de certificados (.pfx, .p12, .pem, .key, .env). Registre só onde estão (arquivo e linha) e de que tipo são, nunca o valor.
+5. **Dependências:** bibliotecas e versões (use o requirements.txt; se não existir, deduza dos imports), programas externos (Excel, Outlook, Chrome e ChromeDriver), drivers, pastas de rede e sites.
+6. **Histórico (só no Claude Code, opcional):** se existirem sessões anteriores deste projeto na pasta .claude\projects do meu usuário, leia as mais recentes só para extrair decisões, problemas resolvidos e pedidos que não aparecem no código. Não copie esses arquivos. O Claude Code apaga sessões com mais de 30 dias, por padrão.
+7. **Perguntas:** faça até 8 perguntas sobre o que o código não explica (para que serve, com que frequência roda, quem usa, se ainda está em uso, problemas conhecidos). Espere a minha resposta. Se eu disser "pode gerar", gere com o que tiver.
+8. **Gere os arquivos** descritos abaixo.
+9. **Cópia limpa** (só com acesso a pastas e com a minha autorização): crie a pasta _DOSSIE_HTI\codigo_limpo dentro desta pasta e copie para ela os códigos e as configurações, sem: venv, .venv, env, __pycache__, .git, node_modules, a própria pasta _DOSSIE_HTI, arquivos .env, certificados (.pfx, .p12, .pem, .key), planilhas e bases com dados reais, logs e arquivos maiores que 20 MB. Nas cópias, troque todo segredo escrito no código por &lt;&lt;REMOVIDO&gt;&gt; (exemplo: SENHA = "&lt;&lt;REMOVIDO&gt;&gt;"). Nunca altere os originais. No chat, em vez disso, me diga quais arquivos eu devo copiar à mão.
+
+## Arquivos a gerar
+
+Com acesso a pastas, grave em _DOSSIE_HTI\ dentro desta pasta. No chat, entregue para eu baixar.
+
+**INVENTARIO_DE_CODIGOS.md**, neste modelo:
+
+```markdown
+# Inventário de códigos: {nome} ({setor})
+- Data: AAAA-MM-DD | Pasta analisada: {caminho} | Modo: Claude Code, Cowork ou chat com anexos
+
+## Visão geral
+(um parágrafo e a tabela: ID | automação | tecnologia | estado | rotina atendida | reaproveitamento)
+
+## Estrutura de pastas
+(árvore até 3 níveis)
+
+## Fichas das automações
+(uma ficha por automação, com IDs C01, C02..., no modelo abaixo)
+
+## Como rodar do zero
+(pré-requisitos, instalação, configuração com os nomes das variáveis sem os valores, e o comando para executar)
+
+## Achados de segurança
+(tabela: arquivo | linha | tipo: senha, token, usuário ou certificado | o que foi feito na cópia; nunca o valor; se havia senha escrita no código, recomende que ela seja trocada)
+
+## Dependências
+(bibliotecas com versões e programas externos)
+
+## Histórico de desenvolvimento
+(decisões e problemas resolvidos, se houver)
+
+## Pendências e perguntas
+```
+
+Modelo da ficha de automação:
+
+```markdown
+### {ID} — {nome da automação}
+- **Arquivos:** caminho de cada arquivo (exemplo: 2_CODIGOS/conferencia_invoice/main.py).
+- **Tecnologia:** Python (versão), .bat, PowerShell, VBA/macro, Power Automate, fórmulas.
+- **O que faz:** uma frase.
+- **Rotina atendida:** o ID da rotina, se houver.
+- **Como roda:** duplo clique, agendador de tarefas, botão no Excel, linha de comando; com que frequência.
+- **Entradas:** pastas, arquivos, sites, sistemas e caixas de e-mail que lê (caminhos e endereços, sem credenciais).
+- **Saídas:** arquivos gerados, e-mails enviados, sistemas alimentados.
+- **Dependências:** bibliotecas e versões, programas (Excel, Outlook, Chrome e ChromeDriver), drivers, pastas de rede.
+- **Configuração e segredos:** ONDE ficam (arquivo .env, variável de ambiente, dentro do código) e os NOMES das variáveis. Nunca os valores.
+- **Caminhos fixos:** caminhos escritos no código que precisam mudar para rodar em outra máquina.
+- **Estado:** em uso diário, em uso eventual, protótipo ou abandonado.
+- **Limitações e erros conhecidos:**
+- **Riscos:** o que pode dar errado se rodar sozinho (envia e-mail sem revisão, grava em sistema, sobrescreve planilha).
+- **Como testar com segurança:**
+- **Reaproveitamento pelo agente:** alto, médio ou baixo, e por quê.
+- **Origem:** [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+```
+
+**requirements_detectado.txt**: só para Python e só se não existir um requirements.txt. As bibliotecas deduzidas dos imports, uma por linha.
+
+## Regras (valem para tudo o que você gerar)
+
+**Segurança. Nunca escreva:**
+- senhas, PINs, tokens, chaves de API, códigos de verificação ou respostas de segurança;
+- senhas ou arquivos de certificado digital (A1, A3, .pfx, .p12);
+- dados de acesso a bancos e corretoras de câmbio, números completos de cartão ou de conta.
+
+Se algo assim aparecer, registre só onde é usado. Exemplo: "acesso ao Portal Único com certificado digital A3 (credencial não incluída)".
+
+**Privacidade**
+- Pessoas: troque o nome pelo papel ("analista de importação do cliente", "despachante", "atendente do armador"). Troque CPF, telefone, e-mail e endereço de pessoas por [CPF], [TELEFONE], [E-MAIL] e [ENDEREÇO].
+- Empresas (clientes, fornecedores, armadores, agentes de carga, transportadoras, despachantes) podem ser citadas pelo nome quando isso ajuda a entender uma rotina ou uma regra.
+- Conversas pessoais (saúde, família, finanças pessoais, qualquer assunto fora do trabalho) ficam de fora. Não cite nem resuma.
+
+**Fidelidade**
+- Marque a origem de cada informação importante:
+  - [CONFIRMADO]: eu confirmei nesta conversa;
+  - [HISTÓRICO]: veio das conversas anteriores, da sua memória ou dos arquivos;
+  - [SUPOSIÇÃO]: dedução sua, que ainda precisa ser validada.
+- Não invente. O que você não souber vira pergunta na seção ou no arquivo de pendências.
+- Seja específico: "planilha CONTROLE_EMBARQUES.xlsx, aba Import, coluna H = data de atracação" vale mais que "uma planilha de controle".
+- Modelos de texto que eu uso (e-mails, mensagens, relatórios, prompts) entram completos, nunca resumidos, com as partes variáveis entre chaves: {numero_processo}, {cliente}, {data_eta}.
+
+**Formato**
+- Português do Brasil, com os termos de comex como são usados no dia a dia (DUIMP, DI, DU-E, LI, LPCO, BL, AWB, CRT, NCM, Incoterms).
+- Markdown simples: títulos com #, listas e tabelas. Sem HTML.
+- Datas no formato AAAA-MM-DD.
+- Seção sem conteúdo: escreva "Nada encontrado" e o motivo, em vez de apagar a seção.
+
+## Antes de entregar, confira
+
+Faça esta conferência e me mostre o resultado numa lista curta:
+1. Nenhuma senha, token, chave, PIN ou dado de certificado digital em nenhum arquivo.
+2. Nenhum nome de pessoa, CPF, telefone ou e-mail de pessoa: tudo trocado por papel ou marcador.
+3. Nenhuma conversa pessoal citada.
+4. Todos os arquivos e seções pedidos existem, mesmo que algum diga só "Nada encontrado" e o motivo.
+5. Toda informação importante tem a origem marcada: [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+6. Tudo o que ficou em dúvida virou pergunta objetiva nas pendências.
+7. Modelos de e-mail, mensagens e prompts estão transcritos por inteiro.
+
+Depois da lista, pergunte se eu quero corrigir ou remover algo antes de baixar.
+
+## Como entregar
+
+**Opção 1 (preferida): arquivos prontos.** Se você consegue criar arquivos:
+- crie cada arquivo separadamente, com exatamente os nomes indicados;
+- se forem vários arquivos, crie também um único .zip com todos, chamado DOSSIE_CODIGOS.zip;
+- no fim, mostre os arquivos para eu baixar (ou diga em que pasta eles estão).
+
+**Opção 2: documento único na conversa.** Se não consegue criar arquivos:
+- avise em uma frase e escreva tudo como um único documento Markdown;
+- comece cada arquivo com uma linha separadora exatamente assim: `&lt;!-- ARQUIVO: nome_do_arquivo.md --&gt;` (é a única marcação fora do Markdown);
+- coloque o documento dentro de um bloco de código aberto e fechado com quatro crases, e não três, para os blocos internos não quebrarem quando eu copiar;
+- se ficar longo, divida em partes ("Parte 1 de 3") e pare no fim de cada parte; eu digito "continue" para receber a próxima.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="enviar">
+  <div class="wrap duo even">
+    <div class="stick">
+      <h2><span class="num">5</span>Zipar e enviar</h2>
+      <ol class="steps">
+        <li>Coloque em <code>3_ANEXOS</code> modelos e exemplos que ajudam a entender o seu trabalho: planilhas-modelo, modelos de e-mail, checklists. Sem dados pessoais.</li>
+        <li>Zipe a pasta: botão direito › <b>Compactar para › Arquivo ZIP</b> no Windows 11 (em algumas versões, "Compactar para arquivo ZIP"), ou <b>Enviar para › Pasta compactada</b> no Windows 10.</li>
+        <li>O zip deve ter <b>menos de 20 MB</b>. Passou? Tire vídeos e bases grandes ou divida em <code>_parte1.zip</code> e <code>_parte2.zip</code>.</li>
+        <li>Envie para o local indicado pelo seu gestor e avise que enviou.</li>
+      </ol>
+      <div class="tree panel" aria-label="Exemplo de pasta pronta">
+        <h3>Como fica uma pasta pronta</h3>
+        <p class="root mono">DOSSIE_HTI_IMPORTACAO_MARIA-SOUZA_20261210</p>
+        <ul>
+          <li><b>1_DOSSIE_MD</b><span>00_INDICE.md a 11_PENDENCIAS_E_PERGUNTAS.md</span></li>
+          <li><b>2_CODIGOS</b><span>INVENTARIO_DE_CODIGOS.md e conferencia_invoice com main.py, rodar.bat e requirements.txt</span></li>
+          <li><b>3_ANEXOS</b><span>modelo_follow_up_embarques.xlsx sem dados e modelo_email_status.txt</span></li>
+          <li><b>4_PROJETOS_CLAUDE</b><span>PROJETO_CLASSIFICACAO-NCM.md</span></li>
+        </ul>
+        <p class="small">Exemplo. Pastas vazias podem ficar vazias: nem todo mundo tem códigos ou projetos.</p>
+      </div>
+    </div>
+    <div class="chk panel">
+      <h3>Antes de zipar <span id="cnt">0 de 12</span></h3>
+      <div id="lista"></div>
+      <div class="row"><button class="btn sec2" type="button" id="limpar">Desmarcar tudo</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas">
+  <div class="wrap">
+    <h2>Dúvidas frequentes</h2>
+    <div class="faq">
+      <div><h3>Não acho a opção de busca nas conversas.</h3><p>No plano gratuito ela não existe; em contas da empresa (Team ou Enterprise), o administrador precisa liberar. Rode o Prompt A assim mesmo: o Claude passa a fazer perguntas.</p></div>
+      <div><h3>O Claude disse que não consegue criar arquivos.</h3><p>Ligue "Create and edit files" em Settings › Capabilities e comece uma conversa nova. Ou siga com o documento único, salvo no Bloco de Notas.</p></div>
+      <div><h3>A resposta parou no meio.</h3><p>Escreva "continue". Se ele recomeçar do zero, peça "continue a partir do arquivo 05".</p></div>
+      <div><h3>O Claude escreveu algo errado.</h3><p>Corrija na conversa e peça para gerar o arquivo de novo. Confira primeiro os itens marcados com [SUPOSIÇÃO]: são os que ele não tem certeza.</p></div>
+      <div><h3>Tenho muitos projetos no Claude.</h3><p>Rode o Prompt B só nos projetos de trabalho usados nos últimos 12 meses.</p></div>
+      <div><h3>Posso mandar planilhas com dados de clientes?</h3><p>Prefira o modelo vazio ou com poucas linhas de exemplo, sem dados pessoais. Na dúvida, deixe de fora e cite o arquivo nas pendências.</p></div>
+      <div><h3>Meu código tem senha escrita dentro.</h3><p>Não envie a senha. Troque por &lt;&lt;REMOVIDO&gt;&gt; na cópia e avise o seu gestor, para que ela seja trocada.</p></div>
+      <div><h3>Também usei ChatGPT, Gemini ou Copilot.</h3><p>O Prompt A funciona lá também. Salve o resultado em <code>1_DOSSIE_MD</code> com o nome da ferramenta no fim, como <code>02_ROTINAS_CHATGPT.md</code>.</p></div>
+      <div><h3>Posso mandar a exportação completa das conversas?</h3><p>Só se o gestor pedir: ela traz todas as conversas, inclusive as pessoais.</p></div>
+      <div><h3>A ferramenta .bat não abre ou o antivírus bloqueou.</h3><p>Ela é opcional. Crie a pasta à mão e zipe pelo botão direito.</p></div>
+      <div><h3>Quem vai ler o material?</h3><p>A equipe que monta os agentes da HTI e o Claude que ajuda nessa montagem. Você revisa tudo antes de enviar.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band end">
+  <div class="wrap">
+    <p>Kit Dossiê HTI, versão 1 (dezembro de 2026). Este guia também está no kit, no arquivo <code>1_ABRA_O_GUIA.html</code>, ao lado dos prompts em .md, da pasta modelo e da ferramenta opcional.</p>
+  </div>
+</footer>
+
+<script>
+{
+const ST=[
+  {id:'pasta',t:'Pasta',s:'preparar',c:'Crie a pasta do dossiê com quatro subpastas. Leva 2 minutos.'},
+  {id:'prompt-a',t:'Prompt A',s:'dossiê mestre',c:'Numa conversa nova, fora de projetos, o Claude varre as suas conversas, faz perguntas e entrega 12 arquivos .md.'},
+  {id:'prompt-b',t:'Prompt B',s:'projetos',c:'Dentro de cada Projeto do Claude que você usa: um arquivo por projeto, com instruções e arquivos de conhecimento.'},
+  {id:'prompt-c',t:'Prompt C',s:'códigos',c:'Para quem fez códigos: o Claude inventaria scripts, macros e automações, sem senhas.'},
+  {id:'enviar',t:'Envio',s:'zipar e enviar',c:'Revise com o checklist, zipe a pasta (menos de 20 MB) e envie para o local indicado pelo seu gestor.'}
+];
+const MAPA={antes:0,pasta:0,'prompt-a':1,'prompt-b':2,'prompt-c':3,enviar:4,duvidas:4};
+const ITENS=[
+  ['Conteúdo','Rodei o Prompt A numa conversa nova, fora de projetos, e revisei os arquivos.'],
+  ['Conteúdo','Respondi às perguntas do Claude, ou o que ficou sem resposta está nas pendências.'],
+  ['Conteúdo','Rodei o Prompt B em cada projeto de trabalho (ou não uso Projetos).'],
+  ['Conteúdo','Rodei o Prompt C e copiei os códigos para 2_CODIGOS (ou não tenho códigos).'],
+  ['Conteúdo','Coloquei em 3_ANEXOS modelos e exemplos que ajudam a entender o meu trabalho.'],
+  ['Segurança e privacidade','Nenhuma senha, token, chave, PIN ou certificado digital em nenhum arquivo.'],
+  ['Segurança e privacidade','Nenhum arquivo .env e nenhuma pasta venv, .venv, __pycache__, .git ou node_modules.'],
+  ['Segurança e privacidade','Nenhum CPF, telefone ou e-mail de pessoas; nenhuma base inteira de clientes.'],
+  ['Segurança e privacidade','Nenhuma conversa pessoal.'],
+  ['Pasta e envio','A pasta se chama DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD, sem acentos e sem espaços.'],
+  ['Pasta e envio','Zipei a pasta e o zip tem menos de 20 MB (ou dividi em partes).'],
+  ['Pasta e envio','Enviei para o local indicado pelo meu gestor e avisei que enviei.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=document.getElementById('route');
+const capt=document.getElementById('capt');
+const capgo=document.getElementById('capgo');
+const navLinks=[...document.querySelectorAll('.toc a')];
+let cur=0,pts=[],vert=false;
+
+const tokPos=i=>vert?{x:svg.clientWidth-44,y:pts[i].y}:{x:pts[i].x,y:pts[i].y-60};
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;
+  if(!W||!H)return;
+  vert=W<560;
+  const n=ST.length;
+  if(vert){
+    const top=34,bot=34;
+    pts=ST.map((s,i)=>({x:40+(i%2?12:0),y:top+i*(H-top-bot)/(n-1)}));
+  }else{
+    const mx=Math.max(64,W*.08),y0=H*.46,a=Math.min(24,H*.09);
+    pts=ST.map((s,i)=>({x:mx+i*(W-2*mx)/(n-1),y:y0+(i%2?-a:a)}));
+  }
+  let d='M'+pts[0].x+' '+pts[0].y;
+  for(let i=1;i<n;i++){
+    const p=pts[i-1],q=pts[i];
+    if(vert){const dy=(q.y-p.y)/2;d+=' C'+p.x+' '+(p.y+dy)+' '+q.x+' '+(q.y-dy)+' '+q.x+' '+q.y}
+    else{const dx=(q.x-p.x)/2;d+=' C'+(p.x+dx)+' '+p.y+' '+(q.x-dx)+' '+q.y+' '+q.x+' '+q.y}
+  }
+  let waves='';
+  if(!vert){
+    let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+    const ys=pts.map(p=>p.y),lo=Math.min(...ys)-96,hi=Math.max(...ys)+84;
+    const count=Math.round(W/38);
+    for(let i=0;i<count*6;i++){
+      const x=rnd()*(W-30),y=rnd()*H;
+      if(y>lo&&y<hi)continue;
+      if(y<8||y>H-8)continue;
+      waves+='<path class="wv" d="M'+x.toFixed(1)+' '+y.toFixed(1)+' q6 -5 12 0 t12 0"/>';
+    }
+  }
+  const stn=pts.map((p,i)=>{
+    const lab=vert
+      ?'<text class="t" x="'+(p.x+38)+'" y="'+(p.y-4)+'">'+esc(ST[i].t)+'</text><text class="s" x="'+(p.x+38)+'" y="'+(p.y+16)+'">'+esc(ST[i].s)+'</text>'
+      :'<text class="t" x="'+p.x+'" y="'+(p.y+52)+'" text-anchor="middle">'+esc(ST[i].t)+'</text><text class="s" x="'+p.x+'" y="'+(p.y+72)+'" text-anchor="middle">'+esc(ST[i].s)+'</text>';
+    return '<g class="stn'+(i===cur?' on':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Etapa '+(i+1)+': '+esc(ST[i].t)+', '+esc(ST[i].s)+'">'
+      +'<ellipse class="sh" cx="'+p.x+'" cy="'+(p.y+27)+'" rx="22" ry="5"/>'
+      +'<circle class="disc" cx="'+p.x+'" cy="'+p.y+'" r="24"/>'
+      +'<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="18"/>'
+      +'<text class="n" x="'+p.x+'" y="'+(p.y+1)+'">'+(i+1)+'</text>'+lab+'</g>';
+  }).join('');
+  let ribs='';
+  for(let k=-24;k<=24;k+=6)ribs+='<line class="rib" x1="'+k+'" y1="-12" x2="'+k+'" y2="13"/>';
+  const t=tokPos(cur);
+  svg.innerHTML=waves
+    +'<path class="lane" d="'+d+'"/><path class="dash" d="'+d+'"/>'
+    +stn
+    +'<g id="tok" aria-hidden="true" style="transform:translate('+t.x+'px,'+t.y+'px)">'
+    +'<ellipse class="sh" cx="0" cy="23" rx="28" ry="5"/>'
+    +'<rect class="box" x="-30" y="-17" width="60" height="34" rx="2"/>'+ribs
+    +'<rect class="lip" x="-29" y="-16" width="58" height="4"/>'
+    +'<rect class="box" x="-15" y="-8" width="30" height="16" rx="1"/>'
+    +'<text class="lbl" x="0" y="0.5">HTI</text></g>';
+};
+
+const mover=(i,deCaptura)=>{
+  if(i===cur&&!deCaptura)return;
+  cur=i;
+  const tok=document.getElementById('tok');
+  if(tok&&pts.length){const t=tokPos(i);tok.style.transform='translate('+t.x+'px,'+t.y+'px)'}
+  svg.querySelectorAll('.stn').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+  capt.innerHTML='<b>'+(i+1)+'. '+esc(ST[i].t)+'.</b> '+esc(ST[i].c);
+  capgo.href='#'+ST[i].id;
+};
+const escolher=e=>{
+  const g=e.target.closest&&e.target.closest('.stn');
+  if(!g)return;
+  if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();
+  mover(+g.dataset.i,true);
+};
+svg.addEventListener('click',escolher);
+svg.addEventListener('keydown',escolher);
+
+const ro=new ResizeObserver(draw);
+ro.observe(svg);
+
+const io=new IntersectionObserver(es=>{
+  for(const e of es){
+    if(!e.isIntersecting)continue;
+    const id=e.target.id;
+    navLinks.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false'));
+    if(id in MAPA)mover(MAPA[id]);
+  }
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+
+document.querySelectorAll('.btn[data-alvo]').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=document.getElementById(b.dataset.alvo);
+  const st=b.parentElement.querySelector('.st');
+  const txt=pre.textContent;
+  let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(err){ok=false}
+  if(!ok){
+    const ta=document.createElement('textarea');
+    ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand('copy')}catch(err){ok=false}
+    ta.remove();
+  }
+  if(ok){st.textContent='Copiado. Cole na conversa do Claude e preencha os seus dados no começo.'}
+  else{
+    const r=document.createRange();r.selectNodeContents(pre);
+    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+    st.textContent='O navegador bloqueou a cópia automática. O texto está selecionado: tecle Ctrl+C.';
+  }
+}));
+
+const KEY='hti-dossie-checklist-v1';
+let marc={};
+try{marc=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(err){marc={}}
+const lista=document.getElementById('lista');
+const cnt=document.getElementById('cnt');
+let grupo='';
+lista.innerHTML=ITENS.map((it,i)=>{
+  const h=it[0]!==grupo?'<h4>'+esc(it[0])+'</h4>':'';
+  grupo=it[0];
+  return h+'<label for="ck'+i+'"><input type="checkbox" id="ck'+i+'"'+(marc['ck'+i]?' checked':'')+'><span>'+esc(it[1])+'</span></label>';
+}).join('');
+const contar=()=>{const n=lista.querySelectorAll('input:checked').length;cnt.textContent=n+' de '+ITENS.length};
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(marc))}catch(err){}};
+lista.addEventListener('change',e=>{if(e.target.matches('input')){marc[e.target.id]=e.target.checked;salvar();contar()}});
+document.getElementById('limpar').addEventListener('click',()=>{lista.querySelectorAll('input').forEach(c=>{c.checked=false});marc={};salvar();contar()});
+contar();
+}
+</script>
+</body>
+</html>

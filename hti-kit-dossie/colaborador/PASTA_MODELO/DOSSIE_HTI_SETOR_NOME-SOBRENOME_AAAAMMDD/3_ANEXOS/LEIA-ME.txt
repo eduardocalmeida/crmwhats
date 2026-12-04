@@ -1,0 +1,10 @@
+﻿3_ANEXOS — modelos e exemplos que ajudam a entender o seu trabalho
+
+Bons anexos: planilhas-modelo (vazias ou com poucas linhas de exemplo), modelos de e-mail,
+checklists, manuais internos, prints de telas de sistemas sem dados pessoais,
+documentos de exemplo com dados fictícios ou cobertos.
+
+Não coloque: CPF, telefones ou e-mails de pessoas, senhas, certificados, bases inteiras de clientes.
+Na dúvida, deixe de fora e cite o arquivo no 11_PENDENCIAS_E_PERGUNTAS.md.
+
+Pode apagar este arquivo.

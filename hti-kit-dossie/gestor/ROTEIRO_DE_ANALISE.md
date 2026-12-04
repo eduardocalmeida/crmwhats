@@ -1,0 +1,73 @@
+# Roteiro de análise — do dossiê ao agente
+
+## 1. Receber e conferir (cerca de 5 minutos por dossiê)
+
+1. Registre a entrega na `CONTROLE_DE_ENTREGAS.csv`.
+2. Abra o zip e confira:
+   - a pasta segue o padrão `DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD`;
+   - `1_DOSSIE_MD` tem os arquivos de `00_INDICE.md` a `11_PENDENCIAS_E_PERGUNTAS.md`, ou um `DOSSIE_COMPLETO.md` com separadores `<!-- ARQUIVO: ... -->`;
+   - quem tem códigos mandou `2_CODIGOS/INVENTARIO_DE_CODIGOS.md`;
+   - o `00_INDICE.md` diz se o Claude teve acesso às conversas anteriores. Se não teve, o dossiê veio só da entrevista e tende a ser mais raso.
+3. Leia duas fichas do `02_ROTINAS.md`. Se estiverem genéricas ("faz o controle dos processos"), devolva com as perguntas do `11_PENDENCIAS_E_PERGUNTAS.md` antes de seguir.
+4. Achou senha, token ou certificado? Apague o arquivo, peça a troca da senha e registre na coluna "Problemas encontrados".
+
+## 2. Trazer para análise no Claude Code
+
+Os dossiês não devem entrar no repositório crmwhats. Use um repositório privado só para eles:
+
+1. No GitHub: New repository › nome `hti-dossies` › **Private**.
+2. Na página do repositório: Add file › Upload files › arraste os zips para uma pasta `recebidos/` (pelo navegador, até 25 MB por arquivo).
+3. Abra uma sessão nova do Claude Code com o repositório `hti-dossies` e cole o prompt da seção 3.
+
+Alternativas: se os zips estiverem numa pasta do Google Drive conectada ao Claude, a análise pode ler de lá; ou rode o Claude Code no seu computador, aberto na pasta onde estão os zips.
+
+## 3. Prompt de análise
+
+```text
+Plataforma dos agentes: [PLATAFORMA, se já estiver definida; se não, escreva as especificações de forma neutra]
+
+Você vai analisar os dossiês de trabalho dos colaboradores da HTI, empresa de comércio exterior. O objetivo é preparar os agentes de IA que vão assumir o trabalho feito no computador: e-mails, planilhas, sistemas e documentos.
+
+Material: os arquivos .zip em recebidos/. Cada zip traz uma pasta DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD com:
+- 1_DOSSIE_MD: 00_INDICE.md a 11_PENDENCIAS_E_PERGUNTAS.md (Prompt A), ou DOSSIE_COMPLETO*.md com separadores <!-- ARQUIVO: nome.md -->;
+- 2_CODIGOS: códigos e INVENTARIO_DE_CODIGOS.md (Prompt C);
+- 3_ANEXOS: modelos e exemplos;
+- 4_PROJETOS_CLAUDE: PROJETO_*.md (Prompt B).
+As informações vêm marcadas como [CONFIRMADO], [HISTÓRICO] ou [SUPOSIÇÃO].
+
+Faça, nesta ordem:
+
+1. Preparação. Extraia cada zip em trabalho/<nome-do-zip>/ e coloque trabalho/ no .gitignore. Nomes de arquivo com acento podem vir em CP437 ou CP850: corrija. Divida os DOSSIE_COMPLETO*.md pelos separadores. Extraia também os zips que estiverem dentro dos zips.
+2. Conferência, em analise/00_PANORAMA.md. Para cada dossiê: arquivos presentes e ausentes; se o Claude teve acesso às conversas anteriores; número de rotinas; proporção de itens [CONFIRMADO], [HISTÓRICO] e [SUPOSIÇÃO]; tamanho das pendências; uma nota (A, B ou C) com o motivo.
+3. Segurança, em analise/ALERTAS_DE_SEGURANCA.md. Procure senhas, tokens, chaves, certificados (.pfx, .p12, .pem, .key, .env) e dados pessoais (CPF, telefones, e-mails de pessoas). Registre só arquivo, linha e tipo, nunca o valor, e não copie esses trechos para nenhum outro arquivo.
+4. Mapa de rotinas, em analise/01_MAPA_DE_ROTINAS.md. Todas as rotinas de todos os dossiês, unindo as iguais ou parecidas e citando as origens (exemplo: IMPORTACAO_MARIA-SOUZA/R03), agrupadas por setor e por etapa do processo: pré-embarque, embarque, desembaraço, pós-desembaraço, financeiro e comercial.
+5. Priorização, em analise/02_PRIORIZACAO.md. Tabela: rotina | horas por semana somadas | frequência | risco de erro | facilidade técnica | sistemas | prioridade. Justifique as 10 primeiras.
+6. Sistemas, em analise/03_SISTEMAS_E_INTEGRACOES.md. Para cada sistema: quem usa, para quê e como um agente acessaria (API, navegador, arquivo, e-mail, integração existente), com os bloqueios (certificado digital A3, captcha, VPN, horários).
+7. Base de conhecimento, em analise/04_BASE_DE_CONHECIMENTO/: um GLOSSARIO.md único; REGRAS_DE_NEGOCIO.md, por cliente e por operação; MODELOS_DE_EMAIL.md; CHECKLISTS.md; PROMPTS_DOS_COLABORADORES.md, com os melhores prompts, o autor e quando usar.
+8. Agentes, em analise/05_AGENTES/<rotina>.md, para cada uma das 10 rotinas priorizadas: objetivo; gatilho; entradas; ferramentas e acessos; prompt de sistema completo; passo a passo; regras de decisão; pontos de aprovação humana; saídas; tratamento de exceções; 5 casos de teste tirados dos exemplos reais; como medir o sucesso.
+9. Códigos, em analise/06_CODIGOS.md. Para cada automação: o que faz, qualidade, riscos e a recomendação: reaproveitar, adaptar ou reescrever como ferramenta do agente.
+10. Perguntas de volta, em analise/07_PERGUNTAS/<colaborador>.md: objetivas e em ordem de importância.
+
+Regras: tudo rastreável à origem (dossiê e ID); não invente; o que faltar vira pergunta. Escreva em português do Brasil. Ao final, resuma em até 15 linhas o que encontrou e proponha 3 rotinas para o piloto, com o motivo. Faça commit da pasta analise/, nunca da pasta trabalho/.
+```
+
+## 4. O que sai da análise
+
+| Arquivo | Conteúdo |
+|---|---|
+| `analise/00_PANORAMA.md` | Quem enviou, cobertura e qualidade de cada dossiê |
+| `analise/ALERTAS_DE_SEGURANCA.md` | Onde apareceram segredos ou dados pessoais, sem os valores |
+| `analise/01_MAPA_DE_ROTINAS.md` | Todas as rotinas, unificadas, por setor e por etapa do processo |
+| `analise/02_PRIORIZACAO.md` | Ganho, risco e facilidade de cada rotina; as 10 primeiras |
+| `analise/03_SISTEMAS_E_INTEGRACOES.md` | Como um agente acessaria cada sistema e o que bloqueia |
+| `analise/04_BASE_DE_CONHECIMENTO/` | Glossário, regras de negócio, modelos de e-mail, checklists e prompts |
+| `analise/05_AGENTES/` | Uma especificação por rotina priorizada, com prompt de sistema e casos de teste |
+| `analise/06_CODIGOS.md` | Reaproveitar, adaptar ou reescrever cada automação |
+| `analise/07_PERGUNTAS/` | Perguntas de volta para cada colaborador |
+
+## 5. Validar e começar pequeno
+
+1. Leve o mapa de rotinas e a especificação do agente para quem faz a rotina (cerca de 30 minutos). Corrija o que estiver errado.
+2. Responda às perguntas de volta e atualize a base de conhecimento.
+3. Piloto: uma rotina, duas semanas, com o agente sempre pedindo aprovação humana antes de enviar e-mail ou gravar em sistema. Meça tempo gasto, erros e retrabalho.
+4. Só depois passe para a próxima rotina da lista.
