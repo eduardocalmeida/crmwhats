@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kit Dossiê HTI — Leia primeiro</title>
+<!--
+  Fonte do colaborador/0_LEIA_PRIMEIRO.pdf. Gere com: node hti-kit-dossie/_build/gerar_pdf.cjs
+  O gerar_pdf.cjs troca os marcadores de versão e data pelos valores do build_kit.py.
+  Visual do guia HTML: faixa amarela, tinta preta, azul nos nomes de arquivo; Inter e JetBrains Mono.
+  Impressão A4, duas páginas; cada passo fica inteiro numa página.
+-->
+<style>
+@page{size:A4;margin:12mm 14mm 13mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:9.6pt/1.45 Inter,"Segoe UI",Arial,sans-serif;color:#121316}
+h1,h2,.n,.facts dd{font-family:"Inter Display",Inter,"Segoe UI",Arial,sans-serif;font-weight:800}
+p{margin:0 0 1.5mm}
+b{font-weight:700}
+.m{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;color:#15379b;white-space:nowrap}
+.top{background:#ffc20e;border-radius:3mm;padding:7mm 8mm 6mm}
+.kicker{margin:0 0 1.5mm;font-size:7.6pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+h1{font-size:25pt;line-height:1.02;letter-spacing:-.01em;margin:0 0 3mm}
+.lede{font-size:10.4pt;line-height:1.45;max-width:165mm;margin:0 0 4.5mm}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:0}
+.facts div{border-top:.6mm solid #121316;padding-top:1.6mm}
+.facts dt{font-size:7.6pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.facts dd{margin:0;font-size:15pt;line-height:1.15}
+h2{font-size:12.5pt;line-height:1.2;margin:5mm 0 2mm}
+.antes ul{margin:0;padding-left:4.2mm}
+.antes li{margin:0 0 1.3mm;padding-left:.6mm}
+.passos{list-style:none;margin:0;padding:0}
+.passo{display:grid;grid-template-columns:9mm 1fr;column-gap:4mm;padding:3mm 0 2.4mm;border-top:.3mm solid #d7dae0;break-inside:avoid}
+.passo:first-child{border-top:0}
+.n{width:9mm;height:9mm;border-radius:50%;background:#121316;color:#ffc20e;font-size:12.5pt;display:flex;align-items:center;justify-content:center;line-height:1}
+.passo h3{font-size:11pt;line-height:1.25;margin:1.4mm 0 1.4mm}
+.onde{display:inline-block;margin-top:.6mm;background:#f3f4f6;border:.3mm solid #d7dae0;border-radius:1.2mm;padding:.5mm 2mm;font-size:8.4pt}
+.destaque{background:#fff7d6;border:.3mm solid #ffc20e;border-left:2.2mm solid #ffc20e;border-radius:2mm;padding:3.4mm 4mm 2.8mm 3mm;margin:1.4mm 0}
+.destaque+.passo{border-top:0}
+.tag{display:inline-block;margin-left:2mm;vertical-align:.35mm;background:#121316;color:#ffc20e;font-size:6.9pt;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.6mm 1.8mm;border-radius:.8mm}
+.passo ul{margin:.4mm 0 1.6mm;padding-left:4.2mm}
+.passo li{margin:0 0 .9mm}
+.aviso{margin-top:1mm;font-size:8.8pt;color:#33373d}
+.nunca{border:.45mm solid #121316;border-radius:2.5mm;padding:3.6mm 5mm 2.4mm;margin-top:4mm;break-inside:avoid}
+.nunca h2{margin:0 0 1.8mm}
+.nunca ul{margin:0;padding-left:4.2mm}
+.nunca li{margin:0 0 1.2mm}
+footer{margin-top:4mm;padding-top:2.4mm;border-top:.3mm solid #d7dae0;font-size:8.4pt;color:#4a4f57;display:flex;justify-content:space-between;gap:6mm;break-inside:avoid}
+footer p{margin:0}
+footer .ver{white-space:nowrap}
+.nw{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <p class="kicker">Kit Dossiê HTI · Leia primeiro</p>
+  <h1>O que você precisa fazer</h1>
+  <p class="lede">A HTI vai levar para agentes de IA, num servidor, o trabalho que hoje é feito no computador: <span class="nw">e-mails</span>, planilhas, sistemas e as rotinas que rodam sozinhas, como arquivos .bat e scripts em Python. Para recriar tudo isso lá, precisamos saber o que você faz e o que roda automaticamente no seu computador. O seu Claude monta esse dossiê; você revisa e envia. Dá para fazer em partes, em dias diferentes.</p>
+  <dl class="facts">
+    <div><dt>Passos</dt><dd>6</dd></div>
+    <div><dt>Tempo</dt><dd>1 a 2 horas</dd></div>
+    <div><dt>No fim</dt><dd>1 pasta zipada</dd></div>
+  </dl>
+</header>
+
+<section class="antes">
+  <h2>Antes de começar</h2>
+  <ul>
+    <li>Descompacte o kit: botão direito em <span class="m">KIT_DOSSIE_HTI_v{{VERSAO}}.zip</span> › <b>Extrair tudo</b>.</li>
+    <li>Os textos para colar no Claude (os prompts A, B, C e D) estão na pasta <span class="m">PROMPTS</span>. Para copiar, abra o <span class="m">1_ABRA_O_GUIA.html</span> e clique em <b>Copiar prompt</b>, ou abra o arquivo <span class="m">.md</span> no Bloco de Notas e use Ctrl+A e Ctrl+C.</li>
+    <li>Em cada prompt, preencha o seu nome e o seu setor no começo, antes de enviar.</li>
+    <li>Prefere não copiar? Instale a skill <span class="m">PROMPTS\dossie-hti.zip</span> no Claude (Customize › Skills › + › Create skill › Upload a skill) e peça, numa conversa nova: “Use a skill dossie-hti e faça o Prompt A”.</li>
+  </ul>
+</section>
+
+<h2>Passo a passo</h2>
+<ol class="passos">
+  <li class="passo">
+    <div class="n">1</div>
+    <div>
+      <h3>Crie a pasta do dossiê</h3>
+      <p>Copie para a Área de Trabalho a pasta que está em <span class="m">PASTA_MODELO</span> e troque o nome para <span class="m">DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD</span>, sem acentos e sem espaços. AAAAMMDD é a data de hoje (exemplo: 20261210).</p>
+      <span class="onde">Ela tem cinco subpastas, uma para cada parte do dossiê</span>
+    </div>
+  </li>
+  <li class="passo">
+    <div class="n">2</div>
+    <div>
+      <h3>Prompt A: o seu trabalho</h3>
+      <p>Numa conversa nova do Claude, fora de qualquer projeto, cole o <span class="m">PROMPT_A_DOSSIE_MESTRE.md</span>. Ele procura nas suas conversas, faz perguntas e gera os arquivos do dossiê. Responda às perguntas e revise o que ele entregar.</p>
+      <span class="onde">Salve em <b>1_DOSSIE_MD</b></span>
+    </div>
+  </li>
+  <li class="passo">
+    <div class="n">3</div>
+    <div>
+      <h3>Prompt B: os seus Projetos do Claude</h3>
+      <p>Para cada Projeto de trabalho, abra uma conversa nova dentro do projeto e cole o <span class="m">PROMPT_B_PROJETOS_DO_CLAUDE.md</span>. Não usa Projetos? Pule este passo.</p>
+      <span class="onde">Salve em <b>4_PROJETOS_CLAUDE</b></span>
+    </div>
+  </li>
+  <li class="passo destaque">
+    <div class="n">4</div>
+    <div>
+      <h3>Prompt C: códigos e rotinas automáticas <span class="tag">Importante</span></h3>
+      <ul>
+        <li><b>Com Claude Code (ou Cowork):</b> abra na pasta dos seus códigos e cole o <span class="m">PROMPT_C_CODIGOS_E_AUTOMACOES.md</span>.</li>
+        <li><b>Só com o claude.ai:</b> numa conversa nova, anexe os códigos (<span class="m">.bat</span>, <span class="m">.py</span>, <span class="m">.ps1</span>, <span class="m">.vbs</span>) e cole o prompt. Se o site recusar um arquivo, anexe uma cópia renomeada para <span class="m">.txt</span> (exemplo: <span class="m">rodar.bat.txt</span>).</li>
+        <li><b>O Claude vai pedir que você rode um comando no PowerShell.</b> Ele lista o que roda sozinho no seu computador: as tarefas do Agendador de Tarefas, o que inicia com o Windows e os scripts abertos no momento. Por isso, rode num horário normal de trabalho, com as suas rotinas funcionando. O comando só lê, não muda nada, e cria o <span class="m">ROTINAS_AUTOMATICAS.txt</span> na Área de Trabalho. Entregue esse arquivo ao Claude. Se der erro, mostre a mensagem a ele, que corrige.</li>
+        <li>Coloque na pasta: o inventário que o Claude gerar, o <span class="m">ROTINAS_AUTOMATICAS.txt</span> e todos os <span class="m">.bat</span> com os arquivos que eles chamam, mesmo os que ficam fora da pasta dos códigos.</li>
+      </ul>
+      <span class="onde">Salve em <b>2_CODIGOS</b></span>
+    </div>
+  </li>
+  <li class="passo">
+    <div class="n">5</div>
+    <div>
+      <h3>Prompt D: skills e personalizações</h3>
+      <p>Baixe as skills que você criou (em <span class="m">claude.ai/customize/skills</span>, clique na skill › … › Download). Numa conversa nova, fora de projetos, anexe os arquivos baixados e cole o <span class="m">PROMPT_D_SKILLS_E_PERSONALIZACOES.md</span>. Não tem skills? Rode assim mesmo: ele registra as suas instruções e configurações do Claude.</p>
+      <p class="aviso">Na pasta vai só a cópia limpa que o Claude entregar, nunca os arquivos originais baixados: eles podem ter senhas ou dados de clientes.</p>
+      <span class="onde">Salve em <b>5_SKILLS</b></span>
+    </div>
+  </li>
+  <li class="passo">
+    <div class="n">6</div>
+    <div>
+      <h3>Revise, zipe e envie</h3>
+      <p>Confira a lista do <span class="m">3_CHECKLIST_DE_ENVIO.md</span> (a mesma está no guia em HTML). Coloque em <b>3_ANEXOS</b> modelos e exemplos que ajudam a entender o seu trabalho, sem dados pessoais. Zipe a pasta: botão direito › <b>Compactar para › Arquivo ZIP</b> (no Windows 10, <b>Enviar para › Pasta compactada</b>). O zip deve ter menos de 20 MB.</p>
+      <p>Envie para quem te mandou este kit, pelo WhatsApp ou por um link do Google Drive ou do OneDrive. <b>Não envie pelo Gmail:</b> ele bloqueia zip com arquivo .bat dentro.</p>
+    </div>
+  </li>
+</ol>
+
+<section class="nunca">
+  <h2>Nunca envie</h2>
+  <ul>
+    <li>Senhas, tokens, chaves, PINs e certificados digitais (<span class="m">.pfx</span>, <span class="m">.p12</span>). Se um código tem senha escrita, troque por <span class="m">&lt;&lt;REMOVIDO&gt;&gt;</span> na cópia e avise, para a senha ser trocada.</li>
+    <li>CPF, telefone ou e-mail de pessoas, e bases inteiras de clientes.</li>
+    <li>Conversas pessoais.</li>
+    <li>Arquivos <span class="m">.env</span> e as pastas <span class="m">venv</span>, <span class="m">.venv</span>, <span class="m">__pycache__</span>, <span class="m">.git</span> e <span class="m">node_modules</span>.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Dúvidas: fale com quem te enviou este kit. O guia completo, com respostas às dúvidas mais comuns, está no <span class="m">1_ABRA_O_GUIA.html</span>.</p>
+  <p class="ver">Kit Dossiê HTI · versão {{VERSAO}} · {{DATA}}</p>
+</footer>
+
+</body>
+</html>

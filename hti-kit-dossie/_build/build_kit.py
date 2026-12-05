@@ -15,9 +15,9 @@ import pathlib
 import re
 import zipfile
 
-VERSAO = '2'
+VERSAO = '3'
 DATA_TEXTO = 'dezembro de 2026'
-DATA_ZIP = (2026, 12, 4, 12, 0, 0)  # data fixa: o zip só muda quando o conteúdo muda
+DATA_ZIP = (2026, 12, 5, 12, 0, 0)  # data fixa: o zip só muda quando o conteúdo muda
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BUILD = RAIZ / '_build'

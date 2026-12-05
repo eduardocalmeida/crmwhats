@@ -3,12 +3,13 @@
 - **Tecnologia:** Python (versão), .bat, PowerShell, VBA/macro, Power Automate, fórmulas.
 - **O que faz:** uma frase.
 - **Rotina atendida:** o ID da rotina, se houver.
-- **Como roda:** duplo clique, agendador de tarefas, botão no Excel, linha de comando; com que frequência.
+- **Como roda:** duplo clique, tarefa agendada (nome da tarefa, dias e horário), início do Windows, serviço, janela que fica aberta repetindo o trabalho, botão no Excel ou linha de comando; com que frequência.
 - **Entradas:** pastas, arquivos, sites, sistemas e caixas de e-mail que lê (caminhos e endereços, sem credenciais).
 - **Saídas:** arquivos gerados, e-mails enviados, sistemas alimentados.
 - **Dependências:** bibliotecas e versões, programas (Excel, Outlook, Chrome e ChromeDriver), drivers, pastas de rede.
 - **Configuração e segredos:** ONDE ficam (arquivo .env, variável de ambiente, dentro do código) e os NOMES das variáveis. Nunca os valores.
 - **Caminhos fixos:** caminhos escritos no código que precisam mudar para rodar em outra máquina.
+- **O que depende do Windows:** unidades de rede como Z: (e para onde apontam), programas .exe, macros, Excel ou Outlook comandados pelo código, Agendador de Tarefas e certificado digital. Os agentes da HTI vão rodar num servidor Linux, onde isso precisa de outra solução.
 - **Estado:** em uso diário, em uso eventual, protótipo ou abandonado.
 - **Limitações e erros conhecidos:**
 - **Riscos:** o que pode dar errado se rodar sozinho (envia e-mail sem revisão, grava em sistema, sobrescreve planilha).

@@ -6,7 +6,7 @@
 2. Abra o zip e confira:
    - a pasta segue o padrão `DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD`;
    - `1_DOSSIE_MD` tem os arquivos de `00_INDICE.md` a `11_PENDENCIAS_E_PERGUNTAS.md`, ou um `DOSSIE_COMPLETO.md` com separadores `<!-- ARQUIVO: ... -->`;
-   - quem tem códigos mandou `2_CODIGOS/INVENTARIO_DE_CODIGOS.md`;
+   - quem tem códigos mandou `2_CODIGOS/INVENTARIO_DE_CODIGOS.md` e, se tem rotinas automáticas, o `2_CODIGOS/ROTINAS_AUTOMATICAS.txt` e os `.bat` que elas executam;
    - `5_SKILLS` tem o `DOSSIE_SKILLS.zip` (ou o `INVENTARIO_DE_SKILLS.md`, o `PERSONALIZACOES.md` e a pasta `skills/`), e as skills marcadas no inventário como do colaborador vieram na pasta;
    - o `00_INDICE.md` diz se o Claude teve acesso às conversas anteriores. Se não teve, o dossiê veio só da entrevista e tende a ser mais raso.
 3. Leia duas fichas do `02_ROTINAS.md`. Se estiverem genéricas ("faz o controle dos processos"), devolva com as perguntas do `11_PENDENCIAS_E_PERGUNTAS.md` antes de seguir.
@@ -25,13 +25,13 @@ Alternativas: se os zips estiverem numa pasta do Google Drive conectada ao Claud
 ## 3. Prompt de análise
 
 ```text
-Plataforma dos agentes: [PLATAFORMA, se já estiver definida]. As skills seguem o padrão SKILL.md; se a plataforma for outra, adapte só o empacotamento.
+Plataforma dos agentes: servidor Linux (Ubuntu) da HTI [e DETALHES DA PLATAFORMA, se já estiverem definidos]. Todo script precisa rodar no Linux. As skills seguem o padrão SKILL.md; se a plataforma for outra, adapte só o empacotamento.
 
 Você vai analisar os dossiês de trabalho dos colaboradores da HTI, empresa de comércio exterior. O objetivo é preparar os agentes de IA que vão assumir o trabalho feito no computador (e-mails, planilhas, sistemas e documentos) e escrever as skills deles.
 
 Material: os arquivos .zip em recebidos/. Cada zip traz uma pasta DOSSIE_HTI_SETOR_NOME-SOBRENOME_AAAAMMDD com:
 - 1_DOSSIE_MD: 00_INDICE.md a 11_PENDENCIAS_E_PERGUNTAS.md (Prompt A), ou DOSSIE_COMPLETO*.md com separadores <!-- ARQUIVO: nome.md -->;
-- 2_CODIGOS: códigos e INVENTARIO_DE_CODIGOS.md (Prompt C);
+- 2_CODIGOS: códigos, INVENTARIO_DE_CODIGOS.md e ROTINAS_AUTOMATICAS.txt, a lista do que roda sozinho no computador: tarefas agendadas (com o XML de cada uma), o que inicia com o Windows, serviços e scripts abertos (Prompt C);
 - 3_ANEXOS: modelos e exemplos;
 - 4_PROJETOS_CLAUDE: PROJETO_*.md (Prompt B);
 - 5_SKILLS: DOSSIE_SKILLS.zip ou INVENTARIO_DE_SKILLS.md, PERSONALIZACOES.md, skills/<nome>/ (cópias limpas das skills) e claude_code/ (Prompt D).
@@ -56,7 +56,7 @@ Faça, nesta ordem:
    - TESTES.md com 5 casos de teste tirados dos exemplos reais e como medir o sucesso.
    Empacote cada skill em analise/06_SKILLS/_zips/<nome>.zip, com a pasta da skill na raiz do zip e sem o TESTES.md, pronto para Customize › Skills ou Organization settings › Plugins & skills. Liste todas em analise/06_SKILLS/00_INDICE.md: skill | rotina | origem (dossiê e ID) | skill de colaborador usada como base | maturidade (PRONTA PARA PILOTO, RASCUNHO ou FALTA INFORMAÇÃO) | o que falta.
 10. Agentes, em analise/07_AGENTES.md: quais agentes (por setor ou por etapa do processo), as skills de cada um, ferramentas e acessos, pontos de aprovação humana e como medir o resultado.
-11. Códigos, em analise/08_CODIGOS.md. Para cada automação: o que faz, qualidade, riscos e a recomendação: reaproveitar, adaptar ou reescrever como script de uma skill.
+11. Códigos, em analise/08_CODIGOS.md. Para cada automação: o que faz, qualidade, riscos e a recomendação: reaproveitar, adaptar ou reescrever como script de uma skill. Para cada rotina automática (as do ROTINAS_AUTOMATICAS.txt e da seção Rotinas automáticas do inventário), escreva a versão para o servidor Linux: o script em Python, o agendamento (cron ou timer do systemd), as pastas e os acessos de que precisa, e o que não converte por depender do Windows (programa .exe, macro, Outlook, certificado A3), com a alternativa.
 12. Perguntas de volta, em analise/09_PERGUNTAS/<colaborador>.md: objetivas e em ordem de importância.
 
 Regras: tudo rastreável à origem (dossiê e ID); não invente; o que faltar vira pergunta. Escreva em português do Brasil. Ao final, resuma em até 15 linhas o que encontrou e proponha 3 skills para o piloto, com o motivo. Faça commit da pasta analise/, nunca da pasta trabalho/.

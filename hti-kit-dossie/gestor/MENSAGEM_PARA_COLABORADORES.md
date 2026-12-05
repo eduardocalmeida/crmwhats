@@ -1,6 +1,6 @@
 # Mensagem para os colaboradores
 
-Três modelos prontos: e-mail completo, mensagem curta (WhatsApp ou Teams) e lembrete. Troque o que está entre colchetes antes de enviar e anexe o `KIT_DOSSIE_HTI_v2.zip` (pasta `dist/`) ou coloque o link da página do guia.
+Três modelos prontos: e-mail completo, mensagem curta (WhatsApp ou Teams) e lembrete. Troque o que está entre colchetes antes de enviar. Mande junto o `KIT_DOSSIE_HTI_v3.zip` (pasta `dist/`) pelo WhatsApp ou pelo link de uma pasta compartilhada, ou o link da página do guia. Não anexe o zip num e-mail do Gmail: ele bloqueia zip com arquivo `.bat` dentro, e o kit tem um. O `0_LEIA_PRIMEIRO.pdf`, que está no kit, também pode ir à parte.
 
 ---
 
@@ -15,14 +15,14 @@ A HTI está passando para agentes de IA o trabalho que fazemos no computador: e-
 Preparamos um kit com um passo a passo:
 
 1. Você envia um prompt pronto para o seu Claude. Ele procura nas suas conversas, faz algumas perguntas e monta um dossiê do seu trabalho em arquivos .md.
-2. Se você usa Projetos no Claude, roda um segundo prompt dentro de cada projeto. Se criou códigos ou automações, roda um terceiro, que documenta tudo sem senhas. Um quarto prompt junta as skills que você criou no Claude e as suas configurações.
+2. Se você usa Projetos no Claude, roda um segundo prompt dentro de cada projeto. Se criou códigos ou automações, roda um terceiro, que documenta tudo sem senhas, inclusive o que roda sozinho no seu computador (arquivos .bat e tarefas agendadas). Um quarto prompt junta as skills que você criou no Claude e as suas configurações.
 3. Você revisa o que foi gerado, junta numa pasta, zipa e envia.
 
 - **Tempo:** de 1 a 2 horas no total.
 - **Prazo:** [PRAZO]
 - **Onde enviar:** [LOCAL DE ENTREGA]
 - **Dúvidas:** [RESPONSÁVEL]
-- **Guia:** [LINK DO GUIA], ou o arquivo `1_ABRA_O_GUIA.html` do kit anexo.
+- **Guia:** comece pelo `0_LEIA_PRIMEIRO.pdf` do kit. O passo a passo completo, com botões de copiar, está no `1_ABRA_O_GUIA.html` ou em [LINK DO GUIA].
 
 Alguns cuidados, que os prompts já reforçam:
 - nada de senhas, tokens, certificados digitais ou PINs;
@@ -40,7 +40,7 @@ Obrigado,
 
 ## Mensagem curta (WhatsApp ou Teams)
 
-Pessoal, a HTI está montando agentes de IA para o trabalho que fazemos no computador, e quem já usa o Claude tem muito a contribuir. Preparamos um kit para cada um pedir ao próprio Claude um dossiê do seu trabalho: rotinas, prompts, planilhas, códigos e skills. Leva de 1 a 2 horas.
+Pessoal, a HTI está montando agentes de IA para o trabalho que fazemos no computador, e quem já usa o Claude tem muito a contribuir. Preparamos um kit para cada um pedir ao próprio Claude um dossiê do seu trabalho: rotinas, prompts, planilhas, códigos (inclusive os .bat que rodam sozinhos) e skills. Leva de 1 a 2 horas.
 Guia: [LINK DO GUIA]
 Prazo: [PRAZO] | Envio: [LOCAL DE ENTREGA] | Dúvidas: [RESPONSÁVEL]
 Importante: sem senhas, sem certificados e sem conversas pessoais. Você revisa tudo antes de enviar.

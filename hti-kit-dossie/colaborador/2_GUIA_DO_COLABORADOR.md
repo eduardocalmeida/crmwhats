@@ -6,7 +6,7 @@ A HTI está passando para agentes de IA o trabalho feito no computador: e-mails,
 **Tempo:** de 1 a 2 horas no total, a maior parte revisando.
 **Prazo e local de envio:** estão na mensagem do seu gestor.
 
-O mesmo conteúdo, com botões de copiar, está no `1_ABRA_O_GUIA.html`.
+O mesmo conteúdo, com botões de copiar, está no `1_ABRA_O_GUIA.html`. O resumo, em PDF, está no `0_LEIA_PRIMEIRO.pdf`.
 
 ---
 
@@ -101,6 +101,8 @@ Para quem fez scripts em Python, arquivos `.bat`, PowerShell, macros ou outras a
 1. Abra uma conversa nova, anexe os arquivos de código e envie o Prompt C. Se o site recusar algum tipo de arquivo, anexe uma cópia renomeada para `.txt` (exemplo: `rodar.bat.txt`).
 2. Salve o inventário em `2_CODIGOS` e copie para lá os códigos que ele indicar.
 
+**Rotinas automáticas:** em algum momento, o Claude vai pedir que você rode um comando no PowerShell. Ele lista o que roda sozinho no seu computador (as tarefas do Agendador de Tarefas, o que inicia com o Windows e os scripts abertos no momento), só lê e não muda nada. Rode num horário normal de trabalho, com as suas rotinas funcionando. O resultado fica no arquivo `ROTINAS_AUTOMATICAS.txt`, na Área de Trabalho: entregue ao Claude e coloque em `2_CODIGOS`, junto com todos os `.bat` e os arquivos que eles chamam (`.py`, `.ps1`, `.vbs`), mesmo os que ficam fora da pasta dos códigos.
+
 **Ao copiar códigos, deixe de fora:** `venv`, `.venv`, `__pycache__`, `.git`, `node_modules`, arquivos `.env`, certificados, planilhas com dados reais e arquivos muito grandes. Se algum código tem senha escrita dentro, troque a senha por `<<REMOVIDO>>` na cópia e avise o seu gestor, para que ela seja trocada.
 
 **Macros do Excel:** no Excel, tecle Alt+F11, clique com o botão direito no módulo › Exportar arquivo, e salve os `.bas` em `2_CODIGOS`.
@@ -128,7 +130,7 @@ Não tem skills? Rode assim mesmo: o Claude registra as suas instruções e conf
 2. Coloque em `3_ANEXOS` os modelos e exemplos que ajudam a entender o seu trabalho (planilhas-modelo, modelos de e-mail, checklists), sem dados pessoais.
 3. Zipe a pasta: botão direito na pasta › **Compactar para › Arquivo ZIP** (Windows 11; em algumas versões, "Compactar para arquivo ZIP") ou **Enviar para › Pasta compactada** (Windows 10). A ferramenta opcional também faz isso.
 4. O zip deve ter **menos de 20 MB**. Se passar, tire vídeos e bases grandes ou divida em dois (`..._parte1.zip`, `..._parte2.zip`).
-5. Envie para o local indicado pelo seu gestor e avise que enviou.
+5. Envie para o local indicado pelo seu gestor e avise que enviou. Por e-mail, prefira um link (Google Drive ou OneDrive): o Gmail bloqueia zip com arquivo `.bat` dentro.
 
 ---
 

@@ -1,6 +1,6 @@
 # Kit Dossiê HTI
 
-Kit para que cada colaborador que já usa o Claude peça a ele um dossiê do próprio trabalho (rotinas, sistemas, e-mails, planilhas, prompts, códigos e skills), revise e envie tudo numa pasta zipada. Os dossiês voltam para análise no Claude Code e viram mapa de rotinas, base de conhecimento e as skills dos agentes da HTI.
+Kit para que cada colaborador que já usa o Claude peça a ele um dossiê do próprio trabalho (rotinas, sistemas, e-mails, planilhas, prompts, códigos, o que roda sozinho no computador e skills), revise e envie tudo numa pasta zipada. Os dossiês voltam para análise no Claude Code e viram mapa de rotinas, base de conhecimento e as skills dos agentes da HTI.
 
 ## Como funciona
 
@@ -9,7 +9,7 @@ COLABORADOR                                           GESTOR
 1. Prepara a pasta DOSSIE_HTI_SETOR_NOME_DATA          7. Recebe e confere (CONTROLE_DE_ENTREGAS.csv)
 2. Prompt A: dossiê mestre, 12 arquivos .md            8. Sobe os zips num repositório privado
 3. Prompt B: um arquivo por Projeto do Claude          9. Claude Code analisa e escreve as skills dos
-4. Prompt C: inventário dos códigos e automações          agentes (ROTEIRO_DE_ANALISE.md)
+4. Prompt C: códigos e rotinas automáticas                agentes (ROTEIRO_DE_ANALISE.md)
 5. Prompt D: todas as skills e personalizações        10. Valida com cada colaborador
 6. Revisa, zipa (menos de 20 MB) e envia              11. Piloto de uma skill, com aprovação humana
 ```
@@ -18,7 +18,8 @@ COLABORADOR                                           GESTOR
 
 | Caminho | Para quê |
 |---|---|
-| `dist/KIT_DOSSIE_HTI_v2.zip` | O kit que vai para os colaboradores (o conteúdo de `colaborador/`). |
+| `dist/KIT_DOSSIE_HTI_v3.zip` | O kit que vai para os colaboradores (o conteúdo de `colaborador/`). |
+| `colaborador/0_LEIA_PRIMEIRO.pdf` | Resumo em PDF: o que o colaborador faz e como envia. Pode ir à parte, pelo WhatsApp. Fonte em `_build/leia_primeiro.html`. |
 | `colaborador/1_ABRA_O_GUIA.html` | Guia visual com botões de copiar os prompts. Abre no navegador, mesmo offline. |
 | `colaborador/2_GUIA_DO_COLABORADOR.md` | O mesmo guia, em texto. |
 | `colaborador/3_CHECKLIST_DE_ENVIO.md` | Conferência antes de zipar. |
@@ -37,7 +38,7 @@ COLABORADOR                                           GESTOR
 3. **Personalize a mensagem**: em `gestor/MENSAGEM_PARA_COLABORADORES.md`, troque `[PRAZO]`, `[LOCAL DE ENTREGA]`, `[RESPONSÁVEL]`, `[QUEM VAI ANALISAR]` e `[LINK DO GUIA]`.
 4. **Crie o local de entrega**: uma pasta compartilhada (Google Drive, OneDrive ou SharePoint) em que cada um consiga enviar arquivos, com acesso restrito a quem vai analisar.
 5. **Comece com um piloto**: 1 ou 2 pessoas, de preferência alguém que tem códigos. Veja onde travaram, ajuste o kit e só então mande para todos.
-6. **Distribua**: a mensagem e o `KIT_DOSSIE_HTI_v2.zip` (ou o link da página do guia).
+6. **Distribua**: a mensagem e o `KIT_DOSSIE_HTI_v3.zip`, pelo WhatsApp ou pelo link da pasta compartilhada (o Gmail bloqueia o zip, porque ele tem um `.bat`), ou o link da página do guia.
 7. **Receba e confira** com a `CONTROLE_DE_ENTREGAS.csv` e siga o `ROTEIRO_DE_ANALISE.md`.
 
 ## Configurações do Claude
@@ -72,7 +73,7 @@ Os quatro prompts são montados a partir de `_build/partes/`: regras, fichas, co
 python3 hti-kit-dossie/_build/build_kit.py
 ```
 
-O script regenera os prompts, a skill `dossie-hti.zip`, o guia HTML, os LEIA-ME da pasta modelo e o zip em `dist/`, e para se algum bloco de código ficar aberto, algum marcador sobrar ou o cabeçalho da skill sair do padrão (name em minúsculas com hífens; description com até 200 caracteres). Ao mudar o conteúdo, aumente `VERSAO` no script. Detalhes em `_build/LEIA-ME.md`.
+O script regenera os prompts, a skill `dossie-hti.zip`, o guia HTML, os LEIA-ME da pasta modelo e o zip em `dist/`, e para se algum bloco de código ficar aberto, algum marcador sobrar ou o cabeçalho da skill sair do padrão (name em minúsculas com hífens; description com até 200 caracteres). Ao mudar o conteúdo, aumente `VERSAO` no script. O `0_LEIA_PRIMEIRO.pdf` sai do `_build/leia_primeiro.html`: depois de mudar esse arquivo ou a versão, rode `node hti-kit-dossie/_build/gerar_pdf.cjs` antes do `build_kit.py` (precisa de Node com Playwright e Chromium). Detalhes em `_build/LEIA-ME.md`.
 
 ## Referências
 

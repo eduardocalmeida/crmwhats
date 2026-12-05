@@ -7,7 +7,7 @@ Meus dados (se algum ficar em branco, pergunte antes de gerar os arquivos):
 
 ## Contexto
 
-Eu trabalho na HTI, empresa de comércio exterior. A HTI está passando para agentes de IA o trabalho feito no computador: responder e-mails, preencher planilhas, alimentar sistemas e conferir documentos. Antes disso, quer registrar tudo o que eu já faço e o que já construí com a sua ajuda.
+Eu trabalho na HTI, empresa de comércio exterior. A HTI está passando para agentes de IA, num servidor Linux, o trabalho feito no computador: responder e-mails, preencher planilhas, alimentar sistemas, conferir documentos e rodar as rotinas automáticas que hoje dependem dos nossos computadores. Antes disso, quer registrar tudo o que eu já faço e o que já construí com a sua ajuda.
 
 Quem vai ler o resultado: a equipe que monta os agentes da HTI e outra instância do Claude, que vai usar este material para escrever prompts, desenhar as rotinas dos agentes e montar a base de conhecimento deles. Escreva para quem não conhece o meu trabalho: seja específico, dê exemplos e use os nomes reais de sistemas, telas, planilhas, documentos e clientes.
 
@@ -108,12 +108,13 @@ Uma ficha por código ou automação que aparece nas conversas (Python, .bat, Po
 - **Tecnologia:** Python (versão), .bat, PowerShell, VBA/macro, Power Automate, fórmulas.
 - **O que faz:** uma frase.
 - **Rotina atendida:** o ID da rotina, se houver.
-- **Como roda:** duplo clique, agendador de tarefas, botão no Excel, linha de comando; com que frequência.
+- **Como roda:** duplo clique, tarefa agendada (nome da tarefa, dias e horário), início do Windows, serviço, janela que fica aberta repetindo o trabalho, botão no Excel ou linha de comando; com que frequência.
 - **Entradas:** pastas, arquivos, sites, sistemas e caixas de e-mail que lê (caminhos e endereços, sem credenciais).
 - **Saídas:** arquivos gerados, e-mails enviados, sistemas alimentados.
 - **Dependências:** bibliotecas e versões, programas (Excel, Outlook, Chrome e ChromeDriver), drivers, pastas de rede.
 - **Configuração e segredos:** ONDE ficam (arquivo .env, variável de ambiente, dentro do código) e os NOMES das variáveis. Nunca os valores.
 - **Caminhos fixos:** caminhos escritos no código que precisam mudar para rodar em outra máquina.
+- **O que depende do Windows:** unidades de rede como Z: (e para onde apontam), programas .exe, macros, Excel ou Outlook comandados pelo código, Agendador de Tarefas e certificado digital. Os agentes da HTI vão rodar num servidor Linux, onde isso precisa de outra solução.
 - **Estado:** em uso diário, em uso eventual, protótipo ou abandonado.
 - **Limitações e erros conhecidos:**
 - **Riscos:** o que pode dar errado se rodar sozinho (envia e-mail sem revisão, grava em sistema, sobrescreve planilha).

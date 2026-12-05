@@ -275,6 +275,7 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
       </ol>
       <h3>Só com o claude.ai</h3>
       <p>Abra uma conversa nova, anexe os arquivos de código e envie o prompt. Se o site recusar um tipo de arquivo, anexe uma cópia renomeada para .txt, como <code>rodar.bat.txt</code>. Salve o inventário e os códigos em <code>2_CODIGOS</code>.</p>
+      <div class="note"><h3>Rotinas automáticas</h3><p class="small">O Claude vai pedir que você rode um comando no PowerShell que lista o que roda sozinho no computador: as tarefas do Agendador de Tarefas, o que inicia com o Windows e os scripts abertos no momento. Rode num horário normal de trabalho, com as suas rotinas funcionando. Ele só lê e cria o <code>ROTINAS_AUTOMATICAS.txt</code> na Área de Trabalho. Entregue o arquivo ao Claude e coloque em <code>2_CODIGOS</code>, com todos os .bat e os arquivos que eles chamam.</p></div>
       <div class="note"><h3>Deixe de fora</h3><p class="small"><code>venv</code>, <code>.venv</code>, <code>__pycache__</code>, <code>.git</code>, <code>node_modules</code>, arquivos <code>.env</code>, certificados e planilhas com dados reais. Senha escrita no código: troque por <code>&lt;&lt;REMOVIDO&gt;&gt;</code> na cópia e avise o seu gestor. Macros do Excel: Alt+F11, botão direito no módulo › Exportar arquivo (.bas). Usa Claude Code? Faça logo: o histórico local é apagado depois de 30 dias.</p></div>
     </div>
     <div class="pbox">
@@ -316,7 +317,7 @@ pre{flex:1 1 0;min-height:28em;margin:0;overflow:auto;padding:16px 18px;color:va
         <li>Coloque em <code>3_ANEXOS</code> modelos e exemplos que ajudam a entender o seu trabalho: planilhas-modelo, modelos de e-mail, checklists. Sem dados pessoais.</li>
         <li>Zipe a pasta: botão direito › <b>Compactar para › Arquivo ZIP</b> no Windows 11 (em algumas versões, "Compactar para arquivo ZIP"), ou <b>Enviar para › Pasta compactada</b> no Windows 10.</li>
         <li>O zip deve ter <b>menos de 20 MB</b>. Passou? Tire vídeos e bases grandes ou divida em <code>_parte1.zip</code> e <code>_parte2.zip</code>.</li>
-        <li>Envie para o local indicado pelo seu gestor e avise que enviou.</li>
+        <li>Envie para o local indicado pelo seu gestor e avise que enviou. Por e-mail, prefira um link: o Gmail bloqueia zip com arquivo .bat dentro.</li>
       </ol>
       <div class="tree panel" aria-label="Exemplo de pasta pronta">
         <h3>Como fica uma pasta pronta</h3>
@@ -373,7 +374,7 @@ const ST=[
   {id:'pasta',t:'Pasta',s:'preparar',c:'Crie a pasta do dossiê com cinco subpastas. Leva 2 minutos.'},
   {id:'prompt-a',t:'Prompt A',s:'dossiê mestre',c:'Numa conversa nova, fora de projetos, o Claude varre as suas conversas, faz perguntas e entrega 12 arquivos .md.'},
   {id:'prompt-b',t:'Prompt B',s:'projetos',c:'Dentro de cada Projeto do Claude que você usa: um arquivo por projeto, com instruções e arquivos de conhecimento.'},
-  {id:'prompt-c',t:'Prompt C',s:'códigos',c:'Para quem fez códigos: o Claude inventaria scripts, macros e automações, sem senhas.'},
+  {id:'prompt-c',t:'Prompt C',s:'códigos',c:'Para quem fez códigos: o Claude inventaria scripts e o que roda sozinho no computador, sem senhas.'},
   {id:'prompt-d',t:'Prompt D',s:'skills',c:'Todos: baixe as skills que você criou, anexe numa conversa nova e o Claude entrega o DOSSIE_SKILLS.zip, sem senhas, com as suas personalizações.'},
   {id:'enviar',t:'Envio',s:'zipar e enviar',c:'Revise com o checklist, zipe a pasta (menos de 20 MB) e envie para o local indicado pelo seu gestor.'}
 ];
@@ -382,7 +383,7 @@ const ITENS=[
   ['Conteúdo','Rodei o Prompt A numa conversa nova, fora de projetos, e revisei os arquivos.'],
   ['Conteúdo','Respondi às perguntas do Claude, ou o que ficou sem resposta está nas pendências.'],
   ['Conteúdo','Rodei o Prompt B em cada projeto de trabalho (ou não uso Projetos).'],
-  ['Conteúdo','Rodei o Prompt C e copiei os códigos para 2_CODIGOS (ou não tenho códigos).'],
+  ['Conteúdo','Rodei o Prompt C, com a lista de rotinas automáticas, e copiei para 2_CODIGOS os códigos, todos os .bat e o ROTINAS_AUTOMATICAS.txt (ou não tenho códigos).'],
   ['Conteúdo','Rodei o Prompt D e salvei em 5_SKILLS o DOSSIE_SKILLS.zip, com todas as skills que criei ou enviei.'],
   ['Conteúdo','Coloquei em 3_ANEXOS modelos e exemplos que ajudam a entender o meu trabalho.'],
   ['Segurança e privacidade','Nenhuma senha, token, chave, PIN ou certificado digital em nenhum arquivo.'],
@@ -512,7 +513,7 @@ document.querySelectorAll('.btn[data-alvo]').forEach(b=>b.addEventListener('clic
   }
 }));
 
-const KEY='hti-dossie-checklist-v2';
+const KEY='hti-dossie-checklist-v3';
 let marc={};
 try{marc=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(err){marc={}}
 const lista=document.getElementById('lista');

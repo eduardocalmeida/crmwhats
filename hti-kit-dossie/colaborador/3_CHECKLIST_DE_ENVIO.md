@@ -7,7 +7,7 @@ Marque cada item antes de zipar.
 - [ ] Rodei o **Prompt A** numa conversa nova, fora de projetos, e revisei os arquivos.
 - [ ] Respondi às perguntas do Claude, ou o que ficou sem resposta está no `11_PENDENCIAS_E_PERGUNTAS.md`.
 - [ ] Rodei o **Prompt B** em cada Projeto de trabalho (ou não uso Projetos).
-- [ ] Rodei o **Prompt C** e copiei os códigos para `2_CODIGOS` (ou não tenho códigos).
+- [ ] Rodei o **Prompt C**, com a lista de rotinas automáticas, e copiei para `2_CODIGOS` os códigos, todos os `.bat` e o `ROTINAS_AUTOMATICAS.txt` (ou não tenho códigos).
 - [ ] Rodei o **Prompt D** e salvei em `5_SKILLS` o `DOSSIE_SKILLS.zip`, com todas as skills que criei ou enviei.
 - [ ] Coloquei em `3_ANEXOS` modelos e exemplos que ajudam a entender o meu trabalho.
 
